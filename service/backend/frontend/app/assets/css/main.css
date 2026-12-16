@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/Unbounded.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("/fonts/Quicksand-Medium.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme static {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Quicksand", ui-sans-serif, sans-serif;
+
+  /* The highlight of the Glow design. */
+  --color-spark-50: #f9fde9;
+  --color-spark-100: #f1fbcd;
+  --color-spark-200: #e4f7a2;
+  --color-spark-300: #d4f07a;
+  --color-spark-400: #c3e34f;
+  --color-spark-500: #a4c62f;
+  --color-spark-600: #7f9d21;
+  --color-spark-700: #60771d;
+  --color-spark-800: #4d5f1d;
+  --color-spark-900: #41501d;
+  --color-spark-950: #222c0b;
+
+  /* Grays with a little violet. */
+  --color-ink-50: #f7f6fa;
+  --color-ink-100: #edecf2;
+  --color-ink-200: #d9d7e2;
+  --color-ink-300: #b7b4c6;
+  --color-ink-400: #928ea6;
+  --color-ink-500: #74708a;
+  --color-ink-600: #5a5670;
+  --color-ink-700: #413e52;
+  --color-ink-800: #2a2836;
+  --color-ink-900: #1c1a25;
+  --color-ink-950: #131218;
+}
+
+.dark {
+  --ui-primary: var(--color-spark-300);
+  --ui-bg: var(--color-ink-950);
+  --ui-bg-muted: #18171f;
+  --ui-bg-elevated: #211f2b;
+  --ui-bg-accented: #302d3d;
+  --ui-text-muted: var(--color-ink-300);
+  --ui-text-dimmed: var(--color-ink-400);
+}
+
+@utility scroll-list {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-accented) transparent;
+}
+
+/* Something to grab. Touching it doesn't scroll the page. */
+@utility grip {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"]:not(:disabled),
+  [role="slider"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :root.is-dragging,
+  :root.is-dragging * {
+    cursor: grabbing !important;
+  }
+}

@@ -1,0 +1,47 @@
+[log]
+level = 'info'
+format = 'text'
+add_source = true
+no_color = false
+
+[otel]
+# instance_id = '1'
+# [otel.trace]
+# endpoint = 'localhost:4318'
+# insecure = true
+# [otel.metrics]
+# endpoint = 'localhost:4318'
+# insecure = true
+
+[backend]
+host = '0.0.0.0'
+port = 8080
+# Where users reach the website, for link previews.
+public_url = 'https://wrapped.topi.wtf'
+# Where uploaded pictures and songs are stored.
+data_dir = 'data'
+# Proxies in front of the website. Only they may say which address a request comes from, in X-Forwarded-For. Without
+# them in here, everybody behind the proxy shares the limits below. With a proxy in Docker it is usually 172.16.0.0/12.
+trusted_proxies = ['127.0.0.1/32', '::1/128']
+# Allows taking down projects, see the README. Empty turns it off.
+admin_token = ''
+
+[database]
+host = 'localhost'
+port = 5432
+username = 'wrapped'
+password = '...'
+database = 'wrapped'
+ssl_mode = 'disable'
+
+# There are no accounts, so these keep anyone from filling the disk. Sizes are in MB.
+[limits]
+image_size = 5
+audio_size = 20
+project_size = 100
+total_size = 20000
+# New projects and uploads per address and hour.
+projects_per_hour = 20
+uploads_per_hour = 300
+# Projects that were never published are deleted this many days after the last change, 0 keeps them.
+draft_days = 180

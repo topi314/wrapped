@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+**/*.md
+**/*_test.go
+config.toml
+example.config.toml
+data
+service/backend/frontend/node_modules
+service/backend/frontend/.nuxt
+service/backend/frontend/.output
+service/backend/frontend/dist
+deploy

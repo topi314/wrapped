@@ -1,0 +1,44 @@
+# For the server, behind Traefik. See "Deploying" in the README.
+services:
+  wrapped:
+    image: ghcr.io/topi314/wrapped:master
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./config.toml:/var/lib/wrapped/config.toml:ro
+      - data:/var/lib/wrapped/data
+    networks:
+      - default
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${PROXY_NETWORK}
+      - traefik.http.routers.wrapped.rule=Host(`wrapped.topi.wtf`)
+      - traefik.http.routers.wrapped.entrypoints=${PROXY_ENTRYPOINT}
+      - traefik.http.routers.wrapped.tls=true
+      - traefik.http.routers.wrapped.tls.certresolver=${PROXY_CERTRESOLVER}
+      - traefik.http.services.wrapped.loadbalancer.server.port=8080
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=wrapped
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wrapped"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK}
+
+volumes:
+  data:
+  db:

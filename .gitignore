@@ -1,0 +1,9 @@
+.idea/
+.claude/
+go.work
+go.work.sum
+config.toml
+/data/
+/wrapped
+*.exe
+.env
