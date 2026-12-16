@@ -11,15 +11,13 @@ services:
       - data:/var/lib/wrapped/data
     networks:
       - default
-      - proxy
+      - traefik
     labels:
-      - traefik.enable=true
-      - traefik.docker.network=${PROXY_NETWORK}
-      - traefik.http.routers.wrapped.rule=Host(`wrapped.topi.wtf`)
-      - traefik.http.routers.wrapped.entrypoints=${PROXY_ENTRYPOINT}
-      - traefik.http.routers.wrapped.tls=true
-      - traefik.http.routers.wrapped.tls.certresolver=${PROXY_CERTRESOLVER}
-      - traefik.http.services.wrapped.loadbalancer.server.port=8080
+      com.centurylinklabs.watchtower.enable: true
+      traefik.enable: true
+      traefik.http.routers.wrapped.rule: Host(`wrapped.topi.wtf`)
+      traefik.http.routers.wrapped.entrypoints: https
+      traefik.http.services.wrapped.loadbalancer.server.port: 8080
   db:
     image: postgres:17
     restart: unless-stopped
@@ -35,9 +33,8 @@ services:
       retries: 30
 
 networks:
-  proxy:
+  traefik:
     external: true
-    name: ${PROXY_NETWORK}
 
 volumes:
   data:

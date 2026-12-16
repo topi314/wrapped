@@ -26,10 +26,10 @@ The website is at `localhost:8080`. `public_url` has to be the address people re
 
 ### Deploying
 
-[deploy/](deploy) has what the server needs, for a Traefik that runs in Docker:
+[deploy/](deploy) has what the server needs, for a Traefik in Docker with a network called `traefik`, an entrypoint called `https` and a certificate for the domain:
 
 1. Copy `deploy/compose.yml` to the server, with `deploy/.env.example` as `.env` and `example.config.toml` as `config.toml` next to it.
-2. In `.env`, set a database password and the names your Traefik uses.
+2. In `.env`, set a database password.
 3. In `config.toml`, set the same password, `host = 'db'`, `data_dir = '/var/lib/wrapped/data'`, an `admin_token`, and add the network of the proxy to `trusted_proxies`, usually `172.16.0.0/12`.
 4. Run `docker compose up -d`.
 
