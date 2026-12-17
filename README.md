@@ -4,7 +4,7 @@
 
 Make a wrapped about anything: pick a design, fill in slides, add a song, then share it as a link people swipe through or save it as a video. It runs at [wrapped.topi.wtf](https://wrapped.topi.wtf).
 
-- 16 designs with color presets, 13 fonts and over 30 transitions, ported from the club Wrapped of [campfire-tools](https://github.com/topi314/campfire-tools)
+- 16 designs with color presets, 13 fonts and over 50 transitions
 - Layouts for lists, numbers, charts, photos, quotes, a podium and more, plus a free canvas
 - Built-in music or your own song
 - Videos (MP4, WebM or GIF) are made in the browser, the server never renders anything
@@ -38,12 +38,7 @@ The website is at `localhost:8080`. `public_url` has to be the address people re
 
 With another proxy, replace the labels. It has to allow request bodies of at least `audio_size`, and without it in `trusted_proxies` everybody shares the same upload limits.
 
-The [workflow](.github/workflows/docker.yml) tests every push and builds `ghcr.io/topi314/wrapped`. For pushes to `master` it then tells Watchtower to update the server, with two secrets. Without them it only builds.
-
-| Secret | Value |
-|---|---|
-| `DEPLOY_URL` | `https://watchtower.topi.wtf/v1/update?image=ghcr.io/topi314/wrapped` |
-| `DEPLOY_TOKEN` | the token of Watchtower's HTTP API |
+The [workflow](.github/workflows/docker.yml) tests every push and builds `ghcr.io/topi314/wrapped`. For pushes to `master` it can also call a Watchtower update URL, set in the secrets `DEPLOY_URL` and `DEPLOY_TOKEN`. Without them it only builds.
 
 **Back up** the database and `data_dir` together. The database has the projects, the folder has their pictures and songs.
 
