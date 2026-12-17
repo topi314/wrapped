@@ -6,6 +6,23 @@ const toast = useToast();
 const entries = ref<Entry[]>([]);
 const removing = ref<Entry | null>(null);
 const busy = ref(false);
+const creating = ref(false);
+const templates = useTemplateRef<HTMLElement>("templates");
+
+// showTemplates goes to the templates and lights them up one after another, so a click does something even when they are
+// on the screen already.
+function showTemplates() {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  templates.value!.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  const buttons = [...templates.value!.querySelectorAll("button")];
+  buttons[0]!.focus({ preventScroll: true });
+  const lit = { borderColor: "var(--ui-primary)", boxShadow: "0 0 0 3px color-mix(in srgb, var(--ui-primary) 45%, transparent)", backgroundColor: "var(--ui-bg-accented)" };
+  buttons.forEach((button, i) => {
+    button.getAnimations().forEach((animation) => animation.cancel());
+    if (calm) button.animate([lit, lit], { duration: 1500 });
+    else button.animate([{}, { ...lit, transform: "translateY(-6px)", offset: 0.3 }, { ...lit, offset: 0.65 }, {}], { duration: 1300, delay: 250 + i * 120, easing: "ease-out" });
+  });
+}
 
 const reload = async () => {
   entries.value = await loadEntries().catch(() => []);
@@ -13,10 +30,14 @@ const reload = async () => {
 onMounted(reload);
 
 async function create(template: Template) {
+  if (creating.value) return;
+  creating.value = true;
   try {
     await navigateTo(`/edit/${await createEntry(fromTemplate(template))}`);
   } catch (error) {
     toast.add({ title: "This browser doesn't let the page store anything", description: errorMessage(error), color: "error" });
+  } finally {
+    creating.value = false;
   }
 }
 
@@ -64,7 +85,7 @@ const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dat
         <div>
           <h1 class="font-display text-4xl leading-[1.12] font-extrabold text-balance sm:text-5xl">Wrap up anything.</h1>
           <p class="mt-5 max-w-md text-lg text-muted">Your year, your group chat, your club. Fill in the slides, pick a design and a song, then send a link people swipe through or save it as a video.</p>
-          <UButton label="Start with a template" icon="i-lucide-arrow-down" size="xl" class="mt-7" to="#templates" />
+          <UButton label="Start with a template" icon="i-lucide-arrow-down" size="xl" class="mt-7" @click="showTemplates" />
         </div>
         <HomeShowcase />
       </section>
@@ -88,7 +109,7 @@ const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dat
         </ul>
       </section>
 
-      <section id="templates" class="scroll-mt-6 py-8" aria-labelledby="start">
+      <section ref="templates" class="py-8" aria-labelledby="start">
         <h2 id="start" class="font-display text-xl font-bold">Start a new one</h2>
         <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <li v-for="template in TEMPLATES" :key="template.key">
@@ -101,10 +122,10 @@ const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dat
       </section>
     </main>
 
-    <footer class="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 border-t border-default px-4 py-6 text-sm text-muted">
-      <span>Made by <a href="https://topi.wtf" class="underline hover:text-highlighted">topi</a></span>
+    <footer class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 border-t border-default px-4 py-6 text-sm text-muted">
+      <p>Made with ❤️ by <a href="https://github.com/topi314" class="underline hover:text-highlighted">topi314</a> &bullet; Source code available on <a href="https://github.com/topi314/wrapped" class="underline hover:text-highlighted">GitHub</a></p>
       <NuxtLink to="/privacy" class="underline hover:text-highlighted">Privacy and takedowns</NuxtLink>
-      <a href="https://github.com/topi314/wrapped" class="underline hover:text-highlighted">Source code</a>
+      <UButton label="Support me on Ko-fi" icon="i-lucide-coffee" color="neutral" variant="outline" size="sm" class="sm:ms-auto" to="https://ko-fi.com/topi3141" target="_blank" rel="noreferrer" />
     </footer>
 
     <UModal

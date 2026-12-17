@@ -1,5 +1,7 @@
 # Wrapped
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/topi3141)
+
 Make a wrapped about anything: pick a design, fill in slides, add a song, then share it as a link people swipe through or save it as a video. It runs at [wrapped.topi.wtf](https://wrapped.topi.wtf).
 
 - 16 designs with color presets, 13 fonts and over 30 transitions, ported from the club Wrapped of [campfire-tools](https://github.com/topi314/campfire-tools)
