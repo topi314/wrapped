@@ -99,6 +99,18 @@ async function remove() {
   }
 }
 
+// The version that runs, from the backend: the branch or tag it was built from, and its commit.
+const build = ref<{ label: string; link: string } | null>(null);
+onMounted(async () => {
+  const health = await api.health().catch(() => null);
+  if (!health) return;
+  const commit = /^[0-9a-f]{7,}$/.test(health.commit) ? health.commit : "";
+  build.value = {
+    label: [health.version, commit.slice(0, 7)].filter(Boolean).join(" · "),
+    link: commit ? `https://github.com/topi314/wrapped/commit/${commit}` : "https://github.com/topi314/wrapped",
+  };
+});
+
 const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dateStyle: "medium" });
 </script>
 
@@ -196,7 +208,10 @@ const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dat
       <a href="https://ko-fi.com/topi3141" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-default bg-elevated px-3 py-1 text-highlighted hover:bg-accented">
         <UIcon name="i-lucide-coffee" class="size-4" /> Support me on Ko-fi
       </a>
-      <NuxtLink to="/privacy" class="basis-full text-xs hover:text-highlighted hover:underline">Privacy and takedowns</NuxtLink>
+      <p class="flex basis-full flex-wrap justify-center gap-x-3 text-xs">
+        <NuxtLink to="/privacy" class="hover:text-highlighted hover:underline">Privacy and takedowns</NuxtLink>
+        <a v-if="build" :href="build.link" class="font-mono text-dimmed hover:text-highlighted hover:underline" title="The version that runs">{{ build.label }}</a>
+      </p>
     </footer>
 
     <ListShare v-if="sharing" :key="sharing" :entry-key="sharing" @done="stopSharing" />

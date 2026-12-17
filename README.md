@@ -72,7 +72,7 @@ go run -tags dev .
 ```
 
 ```sh
-cd backend/frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -95,10 +95,10 @@ After changing `internal/db/queries` or `internal/db/migrations`, run `sqlc gene
 |---|---|
 | `main.go` | starts everything |
 | `backend` | API, share pages, limits and cleanup |
-| `backend/frontend/app/engine` | draws slides and makes videos, plain JavaScript without Vue |
-| `backend/frontend/app/engine/layouts.js` | every layout with its form |
-| `backend/frontend/app/engine/designs` | every design |
-| `backend/frontend/app/utils/templates.ts` | the templates on the start page |
+| `frontend/app/engine` | draws slides and makes videos, plain JavaScript without Vue |
+| `frontend/app/engine/layouts.js` | every layout with its form |
+| `frontend/app/engine/designs` | every design |
+| `frontend/app/utils/templates.ts` | the templates on the start page |
 | `scripts/wrapped_music` | makes the built-in music |
 
 **A new layout** is an entry in `layouts.js`. When no existing kind of slide fits, its drawing code goes into `extra.js`. The editor builds the form from the entry.
@@ -109,4 +109,4 @@ The engine stays close to the one in campfire-tools on purpose, so changes can b
 
 ## License
 
-[Apache License 2.0](LICENSE). The fonts in `backend/frontend/public/fonts` have their own licenses next to them. The creatures in `backend/frontend/public/creatures` were drawn by tatsu.the.cat, all but the Bug Hexe, and these pictures are not covered by it.
+[Apache License 2.0](LICENSE). The fonts in `frontend/public/fonts` have their own licenses next to them. The creatures in `frontend/public/creatures` were drawn by tatsu.the.cat, all but the Bug Hexe, and these pictures are not covered by it.

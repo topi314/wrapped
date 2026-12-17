@@ -1,4 +1,4 @@
-// Writes what the layouts, designs and transitions of the engine are to ../catalog.json, for the Go backend. Its MCP
+// Writes what the layouts, designs and transitions of the engine are to backend/catalog.json, for the Go backend. Its MCP
 // server tells AIs from it what they can use, and checks what they send against it. Run it after changing the engine:
 // npm run catalog. The workflow fails when the file is out of date.
 
@@ -46,4 +46,4 @@ const catalog = {
     blocks: {types: BLOCK_TYPES, shapes: BLOCK_SHAPES, enters: BLOCK_ENTERS},
 };
 
-await writeFile(new URL("../../catalog.json", import.meta.url), JSON.stringify(catalog, null, 2) + "\n");
+await writeFile(new URL("../../backend/catalog.json", import.meta.url), JSON.stringify(catalog, null, 2) + "\n");

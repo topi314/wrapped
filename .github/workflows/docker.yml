@@ -45,8 +45,8 @@ jobs:
 
       # The MCP server checks what AIs send against catalog.json, which is made from the engine.
       - name: Check that catalog.json is up to date
-        working-directory: backend/frontend
-        run: npm run catalog && git diff --exit-code -- ../catalog.json
+        working-directory: frontend
+        run: npm run catalog && git diff --exit-code -- ../backend/catalog.json
 
   build:
     runs-on: ubuntu-latest

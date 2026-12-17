@@ -73,7 +73,10 @@ export default defineNuxtConfig({
         { property: "og:description", content: description },
         { property: "og:url", content: "https://wrapped.topi.wtf" },
       ],
-      link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+      link: [
+        { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      ],
     },
   },
   vite: {

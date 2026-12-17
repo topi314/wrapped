@@ -47,6 +47,7 @@ const path = (id: string) => `/api/projects/${encodeURIComponent(id)}`;
 
 export const api = {
   limits: () => $fetch<Limits>("/api/config"),
+  health: () => $fetch<{ version: string; commit: string }>("/api/health"),
   create: (draft: Project) => $fetch<{ id: string; token: string; version: number }>("/api/projects", { method: "POST", body: { draft } }),
   get: (id: string, token: string) => $fetch<OnlineProject>(path(id), { headers: auth(token) }),
   save: (id: string, token: string, version: number, draft: Project) =>

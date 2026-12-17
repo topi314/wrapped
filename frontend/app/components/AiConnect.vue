@@ -10,6 +10,12 @@ interface Action {
   copy?: boolean;
 }
 
+// What the forms of AI apps ask for, ready to copy.
+const NAME = "Wrapped";
+const DESCRIPTION = "Makes wrapped stories with slides, music and video, and changes them while you watch.";
+// Apps that fill in their form themselves only need the address.
+const FILLED = ["claude", "cursor", "vscode"];
+
 interface App {
   key: string;
   label: string;
@@ -44,7 +50,7 @@ const apps = computed<App[]>(() => {
       logo: "i-simple-icons-openai",
       steps: [
         "Open the plugins of ChatGPT. The button copies the address too.",
-        "Click +, then Add custom MCP server, and paste the address without authentication. This needs a paid plan.",
+        "Click +, then Add custom MCP server, and fill it in with the details above. Set authentication to none. This needs a paid plan.",
         ask,
       ],
       setup: open("ChatGPT", "https://chatgpt.com/plugins"),
@@ -56,11 +62,11 @@ const apps = computed<App[]>(() => {
       logo: "i-simple-icons-googlegemini",
       logoClass: "text-[#8e75b2]",
       steps: [
-        "Open Gemini on the web. The button copies the address too.",
-        "Go to Settings, then Connected Apps, and add a custom app with the address. If Connected Apps is missing, open Personal Intelligence first.",
-        `It works in the phone app too then. ${ask}`,
+        "Open the connectors of Gemini. The button copies the address too.",
+        "Add a custom connector with the details above. It works in the phone app too then.",
+        ask,
       ],
-      setup: open("Gemini", "https://gemini.google.com/app"),
+      setup: open("Gemini", "https://gemini.google.com/customize/connectors"),
       // Gemini takes no first message in its link.
       chat: chat("https://gemini.google.com/app"),
     },
@@ -82,7 +88,7 @@ const apps = computed<App[]>(() => {
       key: "grok",
       label: "Grok",
       logo: "i-lucide-bot",
-      steps: ["Open the connectors of Grok. The button copies the address too.", "Click New Connector, then Custom, and paste the address.", ask],
+      steps: ["Open the connectors of Grok. The button copies the address too.", "Click New Connector, then Custom, and fill it in with the details above.", ask],
       setup: open("Grok", "https://grok.com/connectors"),
       chat: chat(`https://grok.com/?q=${encodeURIComponent(message)}`),
     },
@@ -93,7 +99,7 @@ const apps = computed<App[]>(() => {
       logoClass: "text-[#20b8cd]",
       steps: [
         "Open Perplexity. The button copies the address too.",
-        "Click Plugins in the sidebar, then Add custom, Add MCP connector and Remote, and paste the address. This needs a paid plan.",
+        "Click Plugins in the sidebar, then Add custom, Add MCP connector and Remote, and fill it in with the details above. This needs a paid plan.",
         ask,
       ],
       setup: open("Perplexity", "https://www.perplexity.ai/"),
@@ -106,7 +112,7 @@ const apps = computed<App[]>(() => {
       logoClass: "text-[#fa520f]",
       steps: [
         "Open the connectors of Le Chat. The button copies the address too.",
-        "Add a connector, switch to Custom MCP Connector, name it wrapped and paste the address.",
+        "Add a connector, switch to Custom MCP Connector and fill it in with the details above. Its name can't have spaces, so use wrapped.",
         ask,
       ],
       setup: open("Le Chat", "https://chat.mistral.ai/connections"),
@@ -131,13 +137,28 @@ const apps = computed<App[]>(() => {
       key: "other",
       label: "Other apps",
       logo: "i-lucide-ellipsis",
-      steps: ["In your app's settings, add the address above as a connector or MCP server. It needs no login or key.", ask],
+      steps: ["In your app's settings, add a connector or MCP server with the details above. It needs no login or key.", ask],
     },
   ];
 });
 
 const openKey = ref("");
 const open = computed(() => apps.value.find((app) => app.key === openKey.value));
+
+// details are the fields of the forms of AI apps, in the order they ask for them.
+const details = computed(() => [
+  { label: "Name", value: NAME, copy: true },
+  { label: "Description", value: DESCRIPTION, copy: true },
+  { label: "Server address", value: mcpURL.value, copy: true, mono: true },
+  { label: "Authentication", value: "None, no login or key", copy: false },
+]);
+
+function copyText(text: string, label: string) {
+  navigator.clipboard.writeText(text).then(
+    () => toast.add({ title: `${label} copied`, icon: "i-lucide-clipboard-check" }),
+    () => toast.add({ title: `The ${label.toLowerCase()} couldn't be copied`, color: "warning" }),
+  );
+}
 
 // run follows a button. The address is copied first, while this page still has the focus.
 function run(action: Action) {
@@ -170,7 +191,19 @@ function run(action: Action) {
     <UModal :open="!!open" :title="open ? `Use it with ${open.label}` : ''" description="Set it up once, then ask for help whenever you like." @update:open="openKey = $event ? openKey : ''">
       <template #body>
         <div v-if="open" class="space-y-4">
-          <CopyField :value="mcpURL" label="Address" />
+          <CopyField v-if="FILLED.includes(open.key)" :value="mcpURL" label="Address" />
+          <dl v-else class="divide-y divide-default rounded-lg border border-default text-sm">
+            <div v-for="row in details" :key="row.label" class="flex items-center gap-3 px-3 py-2">
+              <dt class="w-28 shrink-0 text-muted">{{ row.label }}</dt>
+              <dd class="min-w-0 flex-1" :class="row.mono ? 'truncate font-mono text-xs' : 'text-pretty'">{{ row.value }}</dd>
+              <UButton v-if="row.copy" icon="i-lucide-copy" color="neutral" variant="ghost" size="xs" :aria-label="`Copy ${row.label.toLowerCase()}`" @click="copyText(row.value, row.label)" />
+            </div>
+            <div class="flex items-center gap-3 px-3 py-2">
+              <dt class="w-28 shrink-0 text-muted">Icon</dt>
+              <dd class="flex min-w-0 flex-1 items-center gap-2"><img src="/apple-touch-icon.png" alt="" class="size-6 rounded"> wrapped.png</dd>
+              <UButton icon="i-lucide-download" color="neutral" variant="ghost" size="xs" aria-label="Download the icon" to="/apple-touch-icon.png" download="wrapped.png" external />
+            </div>
+          </dl>
           <ol class="list-decimal space-y-2 ps-5 text-sm">
             <li v-for="(step, i) in open.steps" :key="step">
               {{ step }}

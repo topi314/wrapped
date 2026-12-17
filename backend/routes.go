@@ -3,7 +3,7 @@ package backend
 import (
 	"net/http"
 
-	"github.com/topi314/wrapped/backend/frontend"
+	"github.com/topi314/wrapped/frontend"
 )
 
 func (s *Server) routes() (http.Handler, error) {
