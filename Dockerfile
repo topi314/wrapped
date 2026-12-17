@@ -3,12 +3,12 @@ FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend
 
 WORKDIR /app
 
-COPY service/backend/frontend/package.json service/backend/frontend/package-lock.json ./
+COPY backend/frontend/package.json backend/frontend/package-lock.json ./
 
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --ignore-scripts
 
-COPY service/backend/frontend/ ./
+COPY backend/frontend/ ./
 
 RUN npx nuxt generate
 
@@ -22,7 +22,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-COPY --from=frontend /app/.output/public ./service/backend/frontend/dist
+COPY --from=frontend /app/.output/public ./backend/frontend/dist
 
 ARG TARGETOS
 ARG TARGETARCH

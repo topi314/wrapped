@@ -75,6 +75,26 @@ func (q *Queries) DeleteProject(ctx context.Context, id string) (int64, error) {
 	return result.RowsAffected(), nil
 }
 
+const getDraftForUpdate = `-- name: GetDraftForUpdate :one
+SELECT draft, version
+FROM projects
+WHERE id = $1
+    FOR UPDATE
+`
+
+type GetDraftForUpdateRow struct {
+	Draft   []byte
+	Version int64
+}
+
+// Locks the project until the end of the transaction, so that changes one after another can't overwrite each other.
+func (q *Queries) GetDraftForUpdate(ctx context.Context, id string) (GetDraftForUpdateRow, error) {
+	row := q.db.QueryRow(ctx, getDraftForUpdate, id)
+	var i GetDraftForUpdateRow
+	err := row.Scan(&i.Draft, &i.Version)
+	return i, err
+}
+
 const getEditTokenHash = `-- name: GetEditTokenHash :one
 SELECT edit_token_hash
 FROM projects
@@ -172,6 +192,19 @@ func (q *Queries) GetShareInfo(ctx context.Context, id string) (GetShareInfoRow,
 	return i, err
 }
 
+const getVersion = `-- name: GetVersion :one
+SELECT version
+FROM projects
+WHERE id = $1
+`
+
+func (q *Queries) GetVersion(ctx context.Context, id string) (int64, error) {
+	row := q.db.QueryRow(ctx, getVersion, id)
+	var version int64
+	err := row.Scan(&version)
+	return version, err
+}
+
 const publishProject = `-- name: PublishProject :one
 UPDATE projects
 SET published       = draft,
@@ -195,6 +228,29 @@ func (q *Queries) PublishProject(ctx context.Context, arg PublishProjectParams) 
 	var published_at pgtype.Timestamptz
 	err := row.Scan(&published_at)
 	return published_at, err
+}
+
+const replaceDraft = `-- name: ReplaceDraft :one
+UPDATE projects
+SET title      = $2,
+    draft      = $3,
+    version    = version + 1,
+    updated_at = NOW()
+WHERE id = $1
+RETURNING version
+`
+
+type ReplaceDraftParams struct {
+	ID    string
+	Title string
+	Draft []byte
+}
+
+func (q *Queries) ReplaceDraft(ctx context.Context, arg ReplaceDraftParams) (int64, error) {
+	row := q.db.QueryRow(ctx, replaceDraft, arg.ID, arg.Title, arg.Draft)
+	var version int64
+	err := row.Scan(&version)
+	return version, err
 }
 
 const unpublishProject = `-- name: UnpublishProject :exec

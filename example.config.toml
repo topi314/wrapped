@@ -25,6 +25,8 @@ data_dir = 'data'
 trusted_proxies = ['127.0.0.1/32', '::1/128']
 # Allows taking down projects, see the README. Empty turns it off.
 admin_token = ''
+# Where reports of wrappeds go, from the privacy page. Empty hides the report form.
+contact_email = ''
 
 [database]
 host = 'localhost'
@@ -45,3 +47,6 @@ projects_per_hour = 20
 uploads_per_hour = 300
 # Projects that were never published are deleted this many days after the last change, 0 keeps them.
 draft_days = 180
+# The same for AIs through MCP. Hosted AIs reach the server from a few addresses for all of their users.
+mcp_projects_per_hour = 300
+mcp_uploads_per_hour = 3000

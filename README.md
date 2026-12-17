@@ -9,6 +9,7 @@ Make a wrapped about anything: pick a design, fill in slides, add a song, then s
 - Built-in music or your own song
 - Videos (MP4, WebM or GIF) are made in the browser, the server never renders anything
 - No accounts. A project stays in the browser until it is saved online, which gives it a secret edit link
+- An MCP server, so AIs can make wrappeds too, and changes show up live in an open editor
 
 ## Running it
 
@@ -54,6 +55,19 @@ Set `admin_token` in the config. The code is the last part of the link to a wrap
 curl -X DELETE -H "Authorization: Bearer <admin_token>" https://wrapped.topi.wtf/api/admin/projects/<code>
 ```
 
+## MCP
+
+The server answers MCP at `/mcp`, so AI apps can make and change wrappeds: `https://wrapped.topi.wtf/mcp`. It needs no account or key. An AI creates a wrapped and gets its edit link, and every later change needs that link. The editor shows changes from anywhere live, and merges them with what is being typed there.
+
+- **Claude, ChatGPT and others:** add the address as a custom connector.
+- **Claude Code:** `claude mcp add --transport http wrapped https://wrapped.topi.wtf/mcp`
+
+Tools: `get_guide`, `create_wrapped`, `get_wrapped`, `add_slides`, `update_slide`, `move_slides`, `remove_slides`, `update_wrapped`, and for files `add_file_from_url`, `get_upload_link` and `upload_file`. The last one follows the draft [file uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads), and is only listed for apps that declare it.
+
+It runs without sessions, so restarts don't disturb anybody. Downloads by address only reach public https addresses. Hosted AIs reach the server from a few addresses for all of their users, so `mcp_projects_per_hour` and `mcp_uploads_per_hour` are separate and higher.
+
+What AIs may send is checked against `backend/catalog.json`, which `npm run catalog` makes from the engine. Run it after changing layouts, designs or transitions; the workflow fails when it is out of date.
+
 ## Developing
 
 It needs Go, Node 24 and Postgres. Start the backend and the website's dev server next to each other, then open `localhost:3000`:
@@ -63,7 +77,7 @@ go run -tags dev .
 ```
 
 ```sh
-cd service/backend/frontend
+cd backend/frontend
 npm install
 npm run dev
 ```
@@ -85,11 +99,11 @@ After changing `internal/db/queries` or `internal/db/migrations`, run `sqlc gene
 | Path | What |
 |---|---|
 | `main.go` | starts everything |
-| `service/backend` | API, share pages, limits and cleanup |
-| `service/backend/frontend/app/engine` | draws slides and makes videos, plain JavaScript without Vue |
-| `service/backend/frontend/app/engine/layouts.js` | every layout with its form |
-| `service/backend/frontend/app/engine/designs` | every design |
-| `service/backend/frontend/app/utils/templates.ts` | the templates on the start page |
+| `backend` | API, share pages, limits and cleanup |
+| `backend/frontend/app/engine` | draws slides and makes videos, plain JavaScript without Vue |
+| `backend/frontend/app/engine/layouts.js` | every layout with its form |
+| `backend/frontend/app/engine/designs` | every design |
+| `backend/frontend/app/utils/templates.ts` | the templates on the start page |
 | `scripts/wrapped_music` | makes the built-in music |
 
 **A new layout** is an entry in `layouts.js`. When no existing kind of slide fits, its drawing code goes into `extra.js`. The editor builds the form from the entry.
@@ -100,4 +114,4 @@ The engine stays close to the one in campfire-tools on purpose, so changes can b
 
 ## License
 
-[Apache License 2.0](LICENSE). The fonts in `service/backend/frontend/public/fonts` have their own licenses next to them. The creatures in `service/backend/frontend/public/creatures` were drawn by tatsu.the.cat, all but the Bug Hexe, and these pictures are not covered by it.
+[Apache License 2.0](LICENSE). The fonts in `backend/frontend/public/fonts` have their own licenses next to them. The creatures in `backend/frontend/public/creatures` were drawn by tatsu.the.cat, all but the Bug Hexe, and these pictures are not covered by it.

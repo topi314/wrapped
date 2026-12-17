@@ -97,6 +97,32 @@ func (q *Queries) GetAsset(ctx context.Context, arg GetAssetParams) (GetAssetRow
 	return i, err
 }
 
+const listAssets = `-- name: ListAssets :many
+SELECT id
+FROM assets
+WHERE project_id = $1
+`
+
+func (q *Queries) ListAssets(ctx context.Context, projectID string) ([]string, error) {
+	rows, err := q.db.Query(ctx, listAssets, projectID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []string{}
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const projectSize = `-- name: ProjectSize :one
 SELECT COALESCE(SUM(size), 0)::BIGINT
 FROM assets

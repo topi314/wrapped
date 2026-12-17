@@ -29,3 +29,8 @@ WHERE projects.id = assets.project_id
   AND STRPOS(projects.draft::TEXT, assets.id) = 0
   AND STRPOS(COALESCE(projects.published::TEXT, ''), assets.id) = 0
 RETURNING assets.project_id, assets.id;
+
+-- name: ListAssets :many
+SELECT id
+FROM assets
+WHERE project_id = $1;

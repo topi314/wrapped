@@ -1,0 +1,3125 @@
+{
+  "maxSlides": 60,
+  "headerPhoto": [
+    "number",
+    "compare",
+    "chart",
+    "stats",
+    "summary",
+    "text"
+  ],
+  "layouts": [
+    {
+      "key": "cover",
+      "label": "Cover",
+      "help": "The opening: a large number or word with a picture.",
+      "fields": [
+        {
+          "key": "kicker",
+          "type": "text",
+          "label": "Small line on top",
+          "max": 40,
+          "placeholder": "Our year"
+        },
+        {
+          "key": "big",
+          "type": "text",
+          "label": "Large text",
+          "max": 12,
+          "placeholder": "2026"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Below it",
+          "max": 24,
+          "placeholder": "WRAPPED"
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Who or what it is about",
+          "max": 80
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "label": "Picture"
+        },
+        {
+          "key": "shape",
+          "type": "select",
+          "label": "Shape of the picture",
+          "options": {
+            "round": "Round",
+            "wide": "Large"
+          }
+        }
+      ],
+      "defaults": {
+        "shape": "round"
+      }
+    },
+    {
+      "key": "list",
+      "label": "Ranked list",
+      "help": "A top list, with or without pictures and numbers.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "subtitle",
+          "type": "text",
+          "label": "Below the title",
+          "max": 80
+        },
+        {
+          "key": "style",
+          "type": "select",
+          "label": "Look",
+          "options": {
+            "plain": "Only text",
+            "thumbs": "Small pictures",
+            "avatars": "Round pictures",
+            "hero": "One large picture on top",
+            "circles": "Bubbles on top",
+            "columns": "Two columns, for long lists"
+          }
+        },
+        {
+          "key": "hero",
+          "type": "image",
+          "label": "Large picture"
+        },
+        {
+          "key": "heroLabel",
+          "type": "text",
+          "label": "Label on the picture",
+          "max": 40
+        },
+        {
+          "key": "ranks",
+          "type": "toggle",
+          "label": "Number the rows"
+        },
+        {
+          "key": "values",
+          "type": "toggle",
+          "label": "Show values large"
+        },
+        {
+          "key": "items",
+          "type": "rows",
+          "label": "Rows",
+          "max": 50,
+          "hint": "Ten fit on a slide. Two columns continue on more slides and count down to the first place.",
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 80
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 20
+            },
+            {
+              "key": "detail",
+              "label": "Detail",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "image",
+              "label": "Picture",
+              "type": "image"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "style": "plain",
+        "ranks": true,
+        "values": false
+      }
+    },
+    {
+      "key": "number",
+      "label": "Big number",
+      "help": "One number that counts up, with a sentence and an optional list.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "number",
+          "type": "text",
+          "label": "Number",
+          "max": 16
+        },
+        {
+          "key": "suffix",
+          "type": "text",
+          "label": "Right behind it",
+          "max": 6,
+          "placeholder": "%"
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "What it counts",
+          "max": 120
+        },
+        {
+          "key": "note",
+          "type": "text",
+          "label": "Extra line",
+          "max": 100
+        },
+        {
+          "key": "items",
+          "type": "rows",
+          "label": "List below (optional)",
+          "max": 5,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 80
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 20
+            },
+            {
+              "key": "detail",
+              "label": "Detail",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "image",
+              "label": "Picture",
+              "type": "image"
+            }
+          ]
+        }
+      ],
+      "defaults": {}
+    },
+    {
+      "key": "compare",
+      "label": "Comparison",
+      "help": "Before and after. The change in percent is calculated.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "rows",
+          "type": "rows",
+          "label": "Rows",
+          "max": 5,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "from",
+              "label": "Before",
+              "type": "text",
+              "max": 16
+            },
+            {
+              "key": "to",
+              "label": "After",
+              "type": "text",
+              "max": 16
+            }
+          ]
+        }
+      ],
+      "defaults": {}
+    },
+    {
+      "key": "chart",
+      "label": "Bar chart",
+      "help": "Bars, for example for every month. The highest one stands out.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "highlight",
+          "type": "text",
+          "label": "Large text",
+          "max": 40,
+          "placeholder": "The highest bar"
+        },
+        {
+          "key": "sub",
+          "type": "text",
+          "label": "Below it",
+          "max": 80
+        },
+        {
+          "key": "bars",
+          "type": "rows",
+          "label": "Bars",
+          "max": 24,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Label",
+              "type": "text",
+              "max": 12
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 16
+            }
+          ]
+        }
+      ],
+      "defaults": {}
+    },
+    {
+      "key": "stats",
+      "label": "Stats",
+      "help": "Several numbers with their names.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "subtitle",
+          "type": "text",
+          "label": "Below the title",
+          "max": 80
+        },
+        {
+          "key": "rows",
+          "type": "rows",
+          "label": "Numbers",
+          "max": 8,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 40
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 20
+            }
+          ]
+        }
+      ],
+      "defaults": {}
+    },
+    {
+      "key": "spotlight",
+      "label": "Spotlight",
+      "help": "Announces one person with a drum roll on two slides. With two or three, each one gets a slide and the podium comes last.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "people",
+          "type": "rows",
+          "label": "Who",
+          "max": 3,
+          "hint": "The winner comes first. With two or three it becomes a podium.",
+          "columns": [
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "image",
+              "label": "Picture",
+              "type": "image"
+            }
+          ]
+        },
+        {
+          "key": "message",
+          "type": "textarea",
+          "label": "Message",
+          "max": 160
+        },
+        {
+          "key": "stats",
+          "type": "rows",
+          "label": "Numbers",
+          "max": 6,
+          "hint": "They are the clues before the name is revealed.",
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 40
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 20
+            },
+            {
+              "key": "value2",
+              "label": "Second",
+              "type": "text",
+              "max": 20
+            },
+            {
+              "key": "value3",
+              "label": "Third",
+              "type": "text",
+              "max": 20
+            }
+          ]
+        },
+        {
+          "key": "teaser",
+          "type": "toggle",
+          "label": "Build up suspense before"
+        },
+        {
+          "key": "reveal",
+          "type": "select",
+          "label": "Reveal",
+          "options": {
+            "spotlight": "Spotlight show",
+            "design": "Matching the design"
+          }
+        }
+      ],
+      "defaults": {
+        "teaser": true,
+        "reveal": "spotlight"
+      }
+    },
+    {
+      "key": "summary",
+      "label": "Summary",
+      "help": "Everything on one picture to share: numbers, lists and people.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "subtitle",
+          "type": "text",
+          "label": "Below the title",
+          "max": 80
+        },
+        {
+          "key": "stats",
+          "type": "rows",
+          "label": "Numbers",
+          "max": 4,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 40
+            },
+            {
+              "key": "value",
+              "label": "Value",
+              "type": "text",
+              "max": 20
+            }
+          ]
+        },
+        {
+          "key": "listA",
+          "type": "text",
+          "label": "Title of the first list",
+          "max": 40
+        },
+        {
+          "key": "itemsA",
+          "type": "rows",
+          "label": "First list",
+          "max": 5,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            }
+          ]
+        },
+        {
+          "key": "listB",
+          "type": "text",
+          "label": "Title of the second list",
+          "max": 40
+        },
+        {
+          "key": "itemsB",
+          "type": "rows",
+          "label": "Second list",
+          "max": 5,
+          "columns": [
+            {
+              "key": "label",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            }
+          ]
+        },
+        {
+          "key": "peopleTitle",
+          "type": "text",
+          "label": "Title of the people",
+          "max": 40
+        },
+        {
+          "key": "people",
+          "type": "rows",
+          "label": "People",
+          "max": 3,
+          "columns": [
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "image",
+              "label": "Picture",
+              "type": "image"
+            }
+          ]
+        }
+      ],
+      "defaults": {}
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "help": "Paragraphs, or one large quote.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "style",
+          "type": "select",
+          "label": "Look",
+          "options": {
+            "paragraphs": "Paragraphs",
+            "quote": "One large quote"
+          }
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "Text",
+          "max": 1500,
+          "hint": "An empty line starts a new paragraph."
+        },
+        {
+          "key": "author",
+          "type": "text",
+          "label": "Who said it",
+          "max": 60
+        }
+      ],
+      "defaults": {
+        "style": "paragraphs"
+      }
+    },
+    {
+      "key": "photos",
+      "label": "Photos",
+      "help": "One to four pictures.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title",
+          "max": 80
+        },
+        {
+          "key": "photos",
+          "type": "images",
+          "label": "Pictures",
+          "max": 4
+        },
+        {
+          "key": "style",
+          "type": "select",
+          "label": "Look",
+          "options": {
+            "scattered": "Scattered",
+            "grid": "Grid",
+            "full": "Full screen, one after another"
+          }
+        },
+        {
+          "key": "caption",
+          "type": "text",
+          "label": "Caption",
+          "max": 160
+        }
+      ],
+      "defaults": {
+        "style": "scattered"
+      }
+    },
+    {
+      "key": "free",
+      "label": "Free canvas",
+      "help": "Put text, pictures, emojis and shapes wherever you want.",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Title (optional)",
+          "max": 80
+        },
+        {
+          "key": "background",
+          "type": "image",
+          "label": "Background picture"
+        },
+        {
+          "key": "dim",
+          "type": "range",
+          "label": "Darken the background",
+          "max": 0.9,
+          "min": 0,
+          "step": 0.05
+        },
+        {
+          "key": "blocks",
+          "type": "blocks",
+          "label": "Blocks",
+          "max": 30
+        }
+      ],
+      "defaults": {
+        "dim": 0.35
+      }
+    }
+  ],
+  "defaultDesign": "glow",
+  "designs": [
+    {
+      "key": "glow",
+      "label": "Glow",
+      "fixedFont": false,
+      "toggles": [
+        "grain",
+        "blobs"
+      ],
+      "elements": false,
+      "presets": [
+        {
+          "key": "holo",
+          "label": "Holo",
+          "theme": {
+            "design": "glow",
+            "preset": "holo",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1c1c1c",
+            "panel": "#2b2b2b",
+            "title": "#b98cf5",
+            "text": "#f2958a",
+            "highlight": "#d4f07a",
+            "muted": "#ffffff",
+            "blobA": "#7b4dff",
+            "blobB": "#3fe0c5"
+          }
+        },
+        {
+          "key": "neon",
+          "label": "Neon",
+          "theme": {
+            "design": "glow",
+            "preset": "neon",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0a0a12",
+            "panel": "#1a1a28",
+            "title": "#ff4fd8",
+            "text": "#5ef2ff",
+            "highlight": "#f9f871",
+            "muted": "#ffffff",
+            "blobA": "#ff00c8",
+            "blobB": "#00e5ff"
+          }
+        },
+        {
+          "key": "sunset",
+          "label": "Sunset",
+          "theme": {
+            "design": "glow",
+            "preset": "sunset",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#2a1030",
+            "panel": "#3b1c42",
+            "title": "#ff9e5e",
+            "text": "#ffc9d6",
+            "highlight": "#ffe066",
+            "muted": "#ffffff",
+            "blobA": "#ff4d6d",
+            "blobB": "#ff9f1c"
+          }
+        },
+        {
+          "key": "ocean",
+          "label": "Ocean",
+          "theme": {
+            "design": "glow",
+            "preset": "ocean",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#06262e",
+            "panel": "#123942",
+            "title": "#4fe3d0",
+            "text": "#ffb59e",
+            "highlight": "#b8f5ff",
+            "muted": "#ffffff",
+            "blobA": "#0096a6",
+            "blobB": "#2f6bff"
+          }
+        },
+        {
+          "key": "forest",
+          "label": "Forest",
+          "theme": {
+            "design": "glow",
+            "preset": "forest",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#10231a",
+            "panel": "#1e3529",
+            "title": "#a5e66f",
+            "text": "#f3e3b8",
+            "highlight": "#ffc857",
+            "muted": "#ffffff",
+            "blobA": "#2f9e5b",
+            "blobB": "#b5d94c"
+          }
+        },
+        {
+          "key": "royal",
+          "label": "Royal",
+          "theme": {
+            "design": "glow",
+            "preset": "royal",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1d1238",
+            "panel": "#2d204c",
+            "title": "#f2c14e",
+            "text": "#dccbff",
+            "highlight": "#ffffff",
+            "muted": "#ffffff",
+            "blobA": "#6a35d9",
+            "blobB": "#e0a526"
+          }
+        },
+        {
+          "key": "mono",
+          "label": "Mono",
+          "theme": {
+            "design": "glow",
+            "preset": "mono",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#111111",
+            "panel": "#222222",
+            "title": "#ffffff",
+            "text": "#cfcfcf",
+            "highlight": "#ffffff",
+            "muted": "#ffffff",
+            "blobA": "#8a8a8a",
+            "blobB": "#4a4a4a"
+          }
+        },
+        {
+          "key": "mystic",
+          "label": "Mystic",
+          "theme": {
+            "design": "glow",
+            "preset": "mystic",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0b1530",
+            "panel": "#182545",
+            "title": "#7fb3ff",
+            "text": "#e6efff",
+            "highlight": "#3fd0ff",
+            "muted": "#ffffff",
+            "blobA": "#1f5bff",
+            "blobB": "#00c2ff"
+          }
+        },
+        {
+          "key": "valor",
+          "label": "Valor",
+          "theme": {
+            "design": "glow",
+            "preset": "valor",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1f0b0b",
+            "panel": "#331919",
+            "title": "#ff6b5b",
+            "text": "#ffd9cf",
+            "highlight": "#ffb347",
+            "muted": "#ffffff",
+            "blobA": "#e0281b",
+            "blobB": "#ff8a00"
+          }
+        },
+        {
+          "key": "instinct",
+          "label": "Instinct",
+          "theme": {
+            "design": "glow",
+            "preset": "instinct",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1d1a08",
+            "panel": "#302c15",
+            "title": "#ffd93b",
+            "text": "#fff4c2",
+            "highlight": "#ffffff",
+            "muted": "#ffffff",
+            "blobA": "#ffcc00",
+            "blobB": "#ff9f1c"
+          }
+        },
+        {
+          "key": "light",
+          "label": "Light",
+          "theme": {
+            "design": "glow",
+            "preset": "light",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f6f1ea",
+            "panel": "#ffffff",
+            "title": "#5b3cc4",
+            "text": "#b83a2d",
+            "highlight": "#1a7f5a",
+            "muted": "#1c1c1c",
+            "blobA": "#b9a4ff",
+            "blobB": "#8ff0d8"
+          }
+        },
+        {
+          "key": "candy",
+          "label": "Candy",
+          "theme": {
+            "design": "glow",
+            "preset": "candy",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#ffe9f1",
+            "panel": "#ffffff",
+            "title": "#c2185b",
+            "text": "#6a3fb5",
+            "highlight": "#b3261e",
+            "muted": "#3a1a2b",
+            "blobA": "#ff9ec7",
+            "blobB": "#b7a5ff"
+          }
+        },
+        {
+          "key": "mint",
+          "label": "Mint",
+          "theme": {
+            "design": "glow",
+            "preset": "mint",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e6f7ef",
+            "panel": "#ffffff",
+            "title": "#0b6e5a",
+            "text": "#8a3b12",
+            "highlight": "#1f5fbf",
+            "muted": "#12302a",
+            "blobA": "#8fe3c4",
+            "blobB": "#ffd9a0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "waves",
+      "label": "Waves",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "lagoon",
+          "label": "Lagoon",
+          "theme": {
+            "design": "waves",
+            "preset": "lagoon",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#08263b",
+            "panel": "#0f3550",
+            "title": "#8ff0e6",
+            "text": "#f2fbff",
+            "highlight": "#ffd166",
+            "muted": "#cfe6f0",
+            "blobA": "#1579b8",
+            "blobB": "#2fc7b5"
+          }
+        },
+        {
+          "key": "dusk",
+          "label": "Dusk",
+          "theme": {
+            "design": "waves",
+            "preset": "dusk",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#2a1440",
+            "panel": "#3a1f55",
+            "title": "#ffb48f",
+            "text": "#fff1f5",
+            "highlight": "#ffd76a",
+            "muted": "#e6d3ea",
+            "blobA": "#c23b7a",
+            "blobB": "#ff8a5c"
+          }
+        },
+        {
+          "key": "meadow",
+          "label": "Meadow",
+          "theme": {
+            "design": "waves",
+            "preset": "meadow",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0f2b21",
+            "panel": "#173b2e",
+            "title": "#c8f08a",
+            "text": "#f4fbee",
+            "highlight": "#ffc95c",
+            "muted": "#d0e4d4",
+            "blobA": "#1f8a5c",
+            "blobB": "#a6d64a"
+          }
+        },
+        {
+          "key": "foam",
+          "label": "Foam",
+          "theme": {
+            "design": "waves",
+            "preset": "foam",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f3f9fc",
+            "panel": "#ffffff",
+            "title": "#0e5c8f",
+            "text": "#16384d",
+            "highlight": "#c2402a",
+            "muted": "#3c5868",
+            "blobA": "#3d9bd6",
+            "blobB": "#8fe0d8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shapes",
+      "label": "Shapes",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "poster",
+          "label": "Poster",
+          "theme": {
+            "design": "shapes",
+            "preset": "poster",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f4ead8",
+            "panel": "#fffaf0",
+            "title": "#1f4e8c",
+            "text": "#22262e",
+            "highlight": "#d1382c",
+            "muted": "#4a4c52",
+            "blobA": "#1f6fb5",
+            "blobB": "#f0b323"
+          }
+        },
+        {
+          "key": "candy",
+          "label": "Candy",
+          "theme": {
+            "design": "shapes",
+            "preset": "candy",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#fff0f4",
+            "panel": "#ffffff",
+            "title": "#7a2a9a",
+            "text": "#3a2440",
+            "highlight": "#d12a6a",
+            "muted": "#5e4a66",
+            "blobA": "#8a4fd6",
+            "blobB": "#ff9a5c"
+          }
+        },
+        {
+          "key": "night",
+          "label": "Night",
+          "theme": {
+            "design": "shapes",
+            "preset": "night",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#14151f",
+            "panel": "#22242f",
+            "title": "#ffd447",
+            "text": "#f5f5fa",
+            "highlight": "#ff6b5e",
+            "muted": "#c9cbd8",
+            "blobA": "#3a6bff",
+            "blobB": "#19c4a3"
+          }
+        },
+        {
+          "key": "mint",
+          "label": "Mint",
+          "theme": {
+            "design": "shapes",
+            "preset": "mint",
+            "font": "wide",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e8f5ee",
+            "panel": "#ffffff",
+            "title": "#0f6650",
+            "text": "#1f332c",
+            "highlight": "#c2412a",
+            "muted": "#455a51",
+            "blobA": "#178a6b",
+            "blobB": "#f5b93a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lavalamp",
+      "label": "Lava lamp",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "magma",
+          "label": "Magma",
+          "theme": {
+            "design": "lavalamp",
+            "preset": "magma",
+            "font": "bubbly",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#22091f",
+            "panel": "#34122e",
+            "title": "#ffc07a",
+            "text": "#fff2ea",
+            "highlight": "#ffe066",
+            "muted": "#ecd2da",
+            "blobA": "#d8265e",
+            "blobB": "#ff7a2f"
+          }
+        },
+        {
+          "key": "acid",
+          "label": "Acid",
+          "theme": {
+            "design": "lavalamp",
+            "preset": "acid",
+            "font": "bubbly",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0c1f1c",
+            "panel": "#15302b",
+            "title": "#c6ff6b",
+            "text": "#f2fff0",
+            "highlight": "#ffe45c",
+            "muted": "#cfe5da",
+            "blobA": "#0fa37f",
+            "blobB": "#8be03a"
+          }
+        },
+        {
+          "key": "galaxy",
+          "label": "Galaxy",
+          "theme": {
+            "design": "lavalamp",
+            "preset": "galaxy",
+            "font": "bubbly",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#120d33",
+            "panel": "#1f184a",
+            "title": "#b9a8ff",
+            "text": "#f3f0ff",
+            "highlight": "#7df0ff",
+            "muted": "#d4cff0",
+            "blobA": "#5a3be0",
+            "blobB": "#d146c8"
+          }
+        },
+        {
+          "key": "peach",
+          "label": "Peach",
+          "theme": {
+            "design": "lavalamp",
+            "preset": "peach",
+            "font": "bubbly",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#fff1e8",
+            "panel": "#ffffff",
+            "title": "#a8325a",
+            "text": "#4a2833",
+            "highlight": "#b83a1e",
+            "muted": "#6b4a52",
+            "blobA": "#ff9a7a",
+            "blobB": "#ffc9a8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "neongrid",
+      "label": "Neon grid",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "arcade",
+          "label": "Arcade",
+          "theme": {
+            "design": "neongrid",
+            "preset": "arcade",
+            "font": "future",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#120824",
+            "panel": "#1f1138",
+            "title": "#6ff0ff",
+            "text": "#fbf0ff",
+            "highlight": "#ffd84d",
+            "muted": "#d9cbea",
+            "blobA": "#ff2f92",
+            "blobB": "#b14dff"
+          }
+        },
+        {
+          "key": "ice",
+          "label": "Ice",
+          "theme": {
+            "design": "neongrid",
+            "preset": "ice",
+            "font": "future",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#06142b",
+            "panel": "#0e2342",
+            "title": "#9fe8ff",
+            "text": "#f0f8ff",
+            "highlight": "#ffe08a",
+            "muted": "#c6d8ea",
+            "blobA": "#2f7bff",
+            "blobB": "#28d7e6"
+          }
+        },
+        {
+          "key": "toxic",
+          "label": "Toxic",
+          "theme": {
+            "design": "neongrid",
+            "preset": "toxic",
+            "font": "future",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0a160c",
+            "panel": "#132617",
+            "title": "#b8ff5e",
+            "text": "#f2fff0",
+            "highlight": "#fff06a",
+            "muted": "#cbe0cc",
+            "blobA": "#1fa85a",
+            "blobB": "#7dff4d"
+          }
+        },
+        {
+          "key": "ember",
+          "label": "Ember",
+          "theme": {
+            "design": "neongrid",
+            "preset": "ember",
+            "font": "future",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1c0a08",
+            "panel": "#321511",
+            "title": "#ffb06a",
+            "text": "#fff3ec",
+            "highlight": "#ffe066",
+            "muted": "#e8cfc6",
+            "blobA": "#e8391f",
+            "blobB": "#ff8a1f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pulse",
+      "label": "Pulse lines",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "ink",
+          "label": "Ink",
+          "theme": {
+            "design": "pulse",
+            "preset": "ink",
+            "font": "condensed",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0d0f14",
+            "panel": "#1b1e27",
+            "title": "#ffffff",
+            "text": "#e9ecf5",
+            "highlight": "#ffcf4d",
+            "muted": "#c3c8d6",
+            "blobA": "#7a8cff",
+            "blobB": "#f06fb2"
+          }
+        },
+        {
+          "key": "ocean",
+          "label": "Ocean",
+          "theme": {
+            "design": "pulse",
+            "preset": "ocean",
+            "font": "condensed",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#051e28",
+            "panel": "#0d303d",
+            "title": "#7fe9f5",
+            "text": "#effbfd",
+            "highlight": "#ffd166",
+            "muted": "#bfdbe2",
+            "blobA": "#1fa6c9",
+            "blobB": "#4fe0a8"
+          }
+        },
+        {
+          "key": "sunrise",
+          "label": "Sunrise",
+          "theme": {
+            "design": "pulse",
+            "preset": "sunrise",
+            "font": "condensed",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#26101f",
+            "panel": "#391b30",
+            "title": "#ffc38f",
+            "text": "#fff2ee",
+            "highlight": "#ffe27a",
+            "muted": "#e6cdd6",
+            "blobA": "#e0457b",
+            "blobB": "#ff9d4d"
+          }
+        },
+        {
+          "key": "paper",
+          "label": "Paper",
+          "theme": {
+            "design": "pulse",
+            "preset": "paper",
+            "font": "condensed",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f5f2ea",
+            "panel": "#ffffff",
+            "title": "#22304a",
+            "text": "#2c3340",
+            "highlight": "#c23a2a",
+            "muted": "#4d535e",
+            "blobA": "#3f5f9a",
+            "blobB": "#c2703a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "map",
+      "label": "Adventure map",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "day",
+          "label": "Sunny day",
+          "theme": {
+            "design": "map",
+            "preset": "day",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#a5d98c",
+            "panel": "#ffffff",
+            "title": "#14505a",
+            "text": "#24515a",
+            "highlight": "#e8632a",
+            "muted": "#35525a",
+            "blobA": "#17938e",
+            "blobB": "#74c9ea"
+          }
+        },
+        {
+          "key": "night",
+          "label": "Night walk",
+          "theme": {
+            "design": "map",
+            "preset": "night",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1d3a4a",
+            "panel": "#12263a",
+            "title": "#8fe3ff",
+            "text": "#e8f4fa",
+            "highlight": "#ffc857",
+            "muted": "#c9dde6",
+            "blobA": "#3d7bd9",
+            "blobB": "#175a7a"
+          }
+        },
+        {
+          "key": "autumn",
+          "label": "Autumn",
+          "theme": {
+            "design": "map",
+            "preset": "autumn",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e0bf6c",
+            "panel": "#fffaf0",
+            "title": "#6b3410",
+            "text": "#63391d",
+            "highlight": "#cf4418",
+            "muted": "#5b4633",
+            "blobA": "#b5561f",
+            "blobB": "#7fb8c9"
+          }
+        },
+        {
+          "key": "winter",
+          "label": "Winter",
+          "theme": {
+            "design": "map",
+            "preset": "winter",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#dcebf2",
+            "panel": "#ffffff",
+            "title": "#1d4268",
+            "text": "#2b5278",
+            "highlight": "#d63a50",
+            "muted": "#3f5d75",
+            "blobA": "#3f7fc1",
+            "blobB": "#93cbe6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "retro",
+      "label": "Pixel adventure",
+      "fixedFont": true,
+      "toggles": [
+        "mono"
+      ],
+      "elements": false,
+      "presets": [
+        {
+          "key": "color",
+          "label": "Color screen",
+          "theme": {
+            "design": "retro",
+            "preset": "color",
+            "font": "pixel",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#8fd0f0",
+            "panel": "#f8f8f0",
+            "title": "#c03028",
+            "text": "#283048",
+            "highlight": "#c03028",
+            "muted": "#404860",
+            "blobA": "#58a848",
+            "blobB": "#3868c8"
+          }
+        },
+        {
+          "key": "night",
+          "label": "Night color",
+          "theme": {
+            "design": "retro",
+            "preset": "night",
+            "font": "pixel",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#202858",
+            "panel": "#f0f0e0",
+            "title": "#503890",
+            "text": "#282840",
+            "highlight": "#b83870",
+            "muted": "#404060",
+            "blobA": "#285848",
+            "blobB": "#6858b8"
+          }
+        },
+        {
+          "key": "pea",
+          "label": "Pea green",
+          "theme": {
+            "design": "retro",
+            "preset": "pea",
+            "font": "pixel",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": true,
+            "element": "",
+            "background": "#8bac3f",
+            "panel": "#d3e28e",
+            "title": "#173518",
+            "text": "#173518",
+            "highlight": "#173518",
+            "muted": "#173518",
+            "blobA": "#4a7a35",
+            "blobB": "#4a7a35"
+          }
+        },
+        {
+          "key": "amber",
+          "label": "Amber",
+          "theme": {
+            "design": "retro",
+            "preset": "amber",
+            "font": "pixel",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": true,
+            "element": "",
+            "background": "#c97f1c",
+            "panel": "#ffd98a",
+            "title": "#2f1500",
+            "text": "#2f1500",
+            "highlight": "#2f1500",
+            "muted": "#2f1500",
+            "blobA": "#7d4200",
+            "blobB": "#7d4200"
+          }
+        },
+        {
+          "key": "gray",
+          "label": "Pocket gray",
+          "theme": {
+            "design": "retro",
+            "preset": "gray",
+            "font": "pixel",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": true,
+            "element": "",
+            "background": "#a8a8a0",
+            "panel": "#e8e8dc",
+            "title": "#20201c",
+            "text": "#20201c",
+            "highlight": "#20201c",
+            "muted": "#20201c",
+            "blobA": "#686860",
+            "blobB": "#686860"
+          }
+        }
+      ]
+    },
+    {
+      "key": "handheld",
+      "label": "Handheld console",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "grape",
+          "label": "Grape",
+          "theme": {
+            "design": "handheld",
+            "preset": "grape",
+            "font": "arcade",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#241a3d",
+            "panel": "#2b2650",
+            "title": "#c9b6ff",
+            "text": "#eeeaff",
+            "highlight": "#ffd45c",
+            "muted": "#d6d0f0",
+            "blobA": "#7a56c9",
+            "blobB": "#3fc7b4"
+          }
+        },
+        {
+          "key": "lagoon",
+          "label": "Lagoon",
+          "theme": {
+            "design": "handheld",
+            "preset": "lagoon",
+            "font": "arcade",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0c2b3a",
+            "panel": "#16364a",
+            "title": "#8fe6f2",
+            "text": "#e8f8fc",
+            "highlight": "#ffcf5a",
+            "muted": "#c8e2ea",
+            "blobA": "#1c97ab",
+            "blobB": "#ff8a5c"
+          }
+        },
+        {
+          "key": "coral",
+          "label": "Coral",
+          "theme": {
+            "design": "handheld",
+            "preset": "coral",
+            "font": "arcade",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#3a1620",
+            "panel": "#43202c",
+            "title": "#ffc2b5",
+            "text": "#fff0ec",
+            "highlight": "#ffd86b",
+            "muted": "#f0d2cc",
+            "blobA": "#e2584f",
+            "blobB": "#4ec5c9"
+          }
+        },
+        {
+          "key": "lime",
+          "label": "Lime",
+          "theme": {
+            "design": "handheld",
+            "preset": "lime",
+            "font": "arcade",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1d2b12",
+            "panel": "#26371c",
+            "title": "#cdf08a",
+            "text": "#f4fce4",
+            "highlight": "#ffdc5c",
+            "muted": "#d9e8c4",
+            "blobA": "#6ea832",
+            "blobB": "#f2793d"
+          }
+        },
+        {
+          "key": "arctic",
+          "label": "Arctic white",
+          "theme": {
+            "design": "handheld",
+            "preset": "arctic",
+            "font": "arcade",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#b9cbd8",
+            "panel": "#ffffff",
+            "title": "#24517a",
+            "text": "#2c4257",
+            "highlight": "#c2452d",
+            "muted": "#46586a",
+            "blobA": "#e4ebf0",
+            "blobB": "#4d8fd1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pokedex",
+      "label": "Pokédex",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "classic",
+          "label": "Classic red",
+          "theme": {
+            "design": "pokedex",
+            "preset": "classic",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e3eff3",
+            "panel": "#ffffff",
+            "title": "#a3201f",
+            "text": "#24323d",
+            "highlight": "#1a65a8",
+            "muted": "#44525e",
+            "blobA": "#d5302e",
+            "blobB": "#2f9fe0"
+          }
+        },
+        {
+          "key": "screen",
+          "label": "Dark screen",
+          "theme": {
+            "design": "pokedex",
+            "preset": "screen",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#15212b",
+            "panel": "#21323f",
+            "title": "#ff9d8f",
+            "text": "#eaf4f8",
+            "highlight": "#6fd3ff",
+            "muted": "#c5d5dd",
+            "blobA": "#c92c2a",
+            "blobB": "#35a8e8"
+          }
+        },
+        {
+          "key": "emerald",
+          "label": "Emerald",
+          "theme": {
+            "design": "pokedex",
+            "preset": "emerald",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e6f2e6",
+            "panel": "#ffffff",
+            "title": "#12633f",
+            "text": "#25392e",
+            "highlight": "#b5472a",
+            "muted": "#45564b",
+            "blobA": "#1d8a58",
+            "blobB": "#f0a93a"
+          }
+        },
+        {
+          "key": "sapphire",
+          "label": "Sapphire",
+          "theme": {
+            "design": "pokedex",
+            "preset": "sapphire",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e4ecf7",
+            "panel": "#ffffff",
+            "title": "#1c4793",
+            "text": "#25324a",
+            "highlight": "#c2402a",
+            "muted": "#455069",
+            "blobA": "#2a5fc0",
+            "blobB": "#4fc6d8"
+          }
+        },
+        {
+          "key": "violet",
+          "label": "Violet",
+          "theme": {
+            "design": "pokedex",
+            "preset": "violet",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#efe8f6",
+            "panel": "#ffffff",
+            "title": "#5f2d96",
+            "text": "#352a45",
+            "highlight": "#b8355f",
+            "muted": "#564a66",
+            "blobA": "#7a43b8",
+            "blobB": "#4fc2e0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "livedex",
+      "label": "Living Pokédex",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "spark",
+          "label": "Spark",
+          "theme": {
+            "design": "livedex",
+            "preset": "spark",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e8f6fa",
+            "panel": "#ffffff",
+            "title": "#a83a12",
+            "text": "#27333e",
+            "highlight": "#b83a10",
+            "muted": "#45535e",
+            "blobA": "#e8552a",
+            "blobB": "#38c0ea"
+          }
+        },
+        {
+          "key": "volt",
+          "label": "Volt",
+          "theme": {
+            "design": "livedex",
+            "preset": "volt",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1a1d33",
+            "panel": "#282d4a",
+            "title": "#ffd84d",
+            "text": "#f1f2fb",
+            "highlight": "#5fe0ff",
+            "muted": "#ced2e6",
+            "blobA": "#5b55d6",
+            "blobB": "#ffd23f"
+          }
+        },
+        {
+          "key": "mint",
+          "label": "Mint",
+          "theme": {
+            "design": "livedex",
+            "preset": "mint",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e7f7f0",
+            "panel": "#ffffff",
+            "title": "#0f6650",
+            "text": "#23392f",
+            "highlight": "#b5472a",
+            "muted": "#445850",
+            "blobA": "#178a6b",
+            "blobB": "#8fe86a"
+          }
+        },
+        {
+          "key": "berry",
+          "label": "Berry",
+          "theme": {
+            "design": "livedex",
+            "preset": "berry",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#fbeaf2",
+            "panel": "#ffffff",
+            "title": "#9c2260",
+            "text": "#40263a",
+            "highlight": "#5f3fb8",
+            "muted": "#63485a",
+            "blobA": "#d13a80",
+            "blobB": "#8f8bff"
+          }
+        }
+      ]
+    },
+    {
+      "key": "phone",
+      "label": "Living phone",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": false,
+      "presets": [
+        {
+          "key": "night",
+          "label": "Dark mode",
+          "theme": {
+            "design": "phone",
+            "preset": "night",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#161a2c",
+            "panel": "#262c46",
+            "title": "#ffb38a",
+            "text": "#eef2fb",
+            "highlight": "#6fdcf7",
+            "muted": "#c8d0e4",
+            "blobA": "#e5592b",
+            "blobB": "#4fcdf0"
+          }
+        },
+        {
+          "key": "day",
+          "label": "Light mode",
+          "theme": {
+            "design": "phone",
+            "preset": "day",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f2f5fa",
+            "panel": "#ffffff",
+            "title": "#a83a12",
+            "text": "#27313f",
+            "highlight": "#0f6f94",
+            "muted": "#48535f",
+            "blobA": "#e5592b",
+            "blobB": "#4fcdf0"
+          }
+        },
+        {
+          "key": "grape",
+          "label": "Grape case",
+          "theme": {
+            "design": "phone",
+            "preset": "grape",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1e1830",
+            "panel": "#2f2748",
+            "title": "#d3b8ff",
+            "text": "#f3effc",
+            "highlight": "#ffd45c",
+            "muted": "#d2cae4",
+            "blobA": "#8250d6",
+            "blobB": "#f07ac0"
+          }
+        },
+        {
+          "key": "lime",
+          "label": "Lime case",
+          "theme": {
+            "design": "phone",
+            "preset": "lime",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f1f7e8",
+            "panel": "#ffffff",
+            "title": "#33661a",
+            "text": "#2a3822",
+            "highlight": "#b0471c",
+            "muted": "#4b5843",
+            "blobA": "#4a8f2a",
+            "blobB": "#f5c93a"
+          }
+        },
+        {
+          "key": "ocean",
+          "label": "Ocean case",
+          "theme": {
+            "design": "phone",
+            "preset": "ocean",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#10222f",
+            "panel": "#1c3545",
+            "title": "#8fe3f5",
+            "text": "#eaf6fa",
+            "highlight": "#ffcf5a",
+            "muted": "#c2d8e2",
+            "blobA": "#1f7fc0",
+            "blobB": "#3fd6b4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cards",
+      "label": "Trading cards",
+      "fixedFont": false,
+      "toggles": [
+        "grain"
+      ],
+      "elements": false,
+      "presets": [
+        {
+          "key": "classic",
+          "label": "Classic",
+          "theme": {
+            "design": "cards",
+            "preset": "classic",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#22376b",
+            "panel": "#fbf3d5",
+            "title": "#26242e",
+            "text": "#2f2c38",
+            "highlight": "#c5332f",
+            "muted": "#4c4854",
+            "blobA": "#f0bf2d",
+            "blobB": "#3f7fd0"
+          }
+        },
+        {
+          "key": "midnight",
+          "label": "Midnight",
+          "theme": {
+            "design": "cards",
+            "preset": "midnight",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#0f1018",
+            "panel": "#23263a",
+            "title": "#f2d98a",
+            "text": "#eceaf5",
+            "highlight": "#ffb84d",
+            "muted": "#c8c6d8",
+            "blobA": "#8b7bd8",
+            "blobB": "#2f8f8a"
+          }
+        },
+        {
+          "key": "rose",
+          "label": "Rose",
+          "theme": {
+            "design": "cards",
+            "preset": "rose",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#7a2850",
+            "panel": "#fff1f3",
+            "title": "#7a1f45",
+            "text": "#5a2a40",
+            "highlight": "#d13a6a",
+            "muted": "#6b4656",
+            "blobA": "#f2a3bb",
+            "blobB": "#c9a24a"
+          }
+        },
+        {
+          "key": "forest",
+          "label": "Forest",
+          "theme": {
+            "design": "cards",
+            "preset": "forest",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#1f4532",
+            "panel": "#f6f3dc",
+            "title": "#23402c",
+            "text": "#33462f",
+            "highlight": "#b5541c",
+            "muted": "#4b5a45",
+            "blobA": "#8fbf5a",
+            "blobB": "#d9b04a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "passport",
+      "label": "Club passport",
+      "fixedFont": false,
+      "toggles": [
+        "grain"
+      ],
+      "elements": false,
+      "presets": [
+        {
+          "key": "burgundy",
+          "label": "Burgundy",
+          "theme": {
+            "design": "passport",
+            "preset": "burgundy",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f1e6cd",
+            "panel": "#fffcf2",
+            "title": "#2f4a6d",
+            "text": "#33415a",
+            "highlight": "#b8352f",
+            "muted": "#4d4a43",
+            "blobA": "#6d2431",
+            "blobB": "#2f7a66"
+          }
+        },
+        {
+          "key": "navy",
+          "label": "Navy",
+          "theme": {
+            "design": "passport",
+            "preset": "navy",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#e9e7dc",
+            "panel": "#fffef8",
+            "title": "#1f3f6b",
+            "text": "#2f4158",
+            "highlight": "#c2452d",
+            "muted": "#4a4d52",
+            "blobA": "#1d3357",
+            "blobB": "#3a7d5a"
+          }
+        },
+        {
+          "key": "forest",
+          "label": "Forest",
+          "theme": {
+            "design": "passport",
+            "preset": "forest",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#ece8cf",
+            "panel": "#fffef2",
+            "title": "#2c5238",
+            "text": "#36493a",
+            "highlight": "#b5541c",
+            "muted": "#4b5045",
+            "blobA": "#23472f",
+            "blobB": "#3a6ea5"
+          }
+        },
+        {
+          "key": "desert",
+          "label": "Desert",
+          "theme": {
+            "design": "passport",
+            "preset": "desert",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "",
+            "background": "#f2dfbd",
+            "panel": "#fff9ea",
+            "title": "#7a431c",
+            "text": "#5e4128",
+            "highlight": "#c2402a",
+            "muted": "#5e4c3a",
+            "blobA": "#8f4f22",
+            "blobB": "#2f7f86"
+          }
+        }
+      ]
+    },
+    {
+      "key": "evolutions",
+      "label": "Evolutions",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": true,
+      "presets": [
+        {
+          "key": "all",
+          "label": "All, one per slide",
+          "theme": {
+            "design": "evolutions",
+            "preset": "all",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "all",
+            "background": "#d9a066",
+            "panel": "#fffaf2",
+            "title": "#6b3f1d",
+            "text": "#5a3a22",
+            "highlight": "#b8612a",
+            "muted": "#5f4a3a",
+            "blobA": "#b97a41",
+            "blobB": "#f6e3c5"
+          }
+        },
+        {
+          "key": "normal",
+          "label": "Normal (Eevee)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "normal",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "normal",
+            "background": "#d9a066",
+            "panel": "#fffaf2",
+            "title": "#6b3f1d",
+            "text": "#5a3a22",
+            "highlight": "#b8612a",
+            "muted": "#5f4a3a",
+            "blobA": "#b97a41",
+            "blobB": "#f6e3c5"
+          }
+        },
+        {
+          "key": "fire",
+          "label": "Fire (Flareon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "fire",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "fire",
+            "background": "#f0642f",
+            "panel": "#fff6ee",
+            "title": "#a82a10",
+            "text": "#6b2a18",
+            "highlight": "#d93a12",
+            "muted": "#6b4436",
+            "blobA": "#ff9a2e",
+            "blobB": "#ffd45c"
+          }
+        },
+        {
+          "key": "water",
+          "label": "Water (Vaporeon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "water",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "water",
+            "background": "#2f9fd6",
+            "panel": "#f2fbff",
+            "title": "#0f5687",
+            "text": "#1d4a68",
+            "highlight": "#0b7bb8",
+            "muted": "#35566b",
+            "blobA": "#1b6fb3",
+            "blobB": "#9fe3f2"
+          }
+        },
+        {
+          "key": "electric",
+          "label": "Electric (Jolteon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "electric",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "electric",
+            "background": "#f7c81e",
+            "panel": "#fffdf0",
+            "title": "#7a5200",
+            "text": "#5c4608",
+            "highlight": "#b87500",
+            "muted": "#5e5228",
+            "blobA": "#f59f00",
+            "blobB": "#fff3a3"
+          }
+        },
+        {
+          "key": "psychic",
+          "label": "Psychic (Espeon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "psychic",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "psychic",
+            "background": "#c983d6",
+            "panel": "#fdf5ff",
+            "title": "#7a2f8f",
+            "text": "#5a3568",
+            "highlight": "#b5348f",
+            "muted": "#604a69",
+            "blobA": "#9a5fd0",
+            "blobB": "#f7b7dc"
+          }
+        },
+        {
+          "key": "dark",
+          "label": "Dark (Umbreon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "dark",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "dark",
+            "background": "#1d1f33",
+            "panel": "#282b45",
+            "title": "#ffd84d",
+            "text": "#e8e6f2",
+            "highlight": "#ffd84d",
+            "muted": "#cfcde0",
+            "blobA": "#3d4170",
+            "blobB": "#ffd84d"
+          }
+        },
+        {
+          "key": "grass",
+          "label": "Grass (Leafeon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "grass",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "grass",
+            "background": "#7dbb5a",
+            "panel": "#fbfdf0",
+            "title": "#3a6421",
+            "text": "#3e5527",
+            "highlight": "#4c7f1f",
+            "muted": "#4b5c3b",
+            "blobA": "#4d8f3c",
+            "blobB": "#e5dd9a"
+          }
+        },
+        {
+          "key": "ice",
+          "label": "Ice (Glaceon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "ice",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "ice",
+            "background": "#8fd3e8",
+            "panel": "#f6fdff",
+            "title": "#1f6285",
+            "text": "#2b5870",
+            "highlight": "#1b7fa6",
+            "muted": "#3f6172",
+            "blobA": "#4ea9cc",
+            "blobB": "#e2f7ff"
+          }
+        },
+        {
+          "key": "fairy",
+          "label": "Fairy (Sylveon)",
+          "theme": {
+            "design": "evolutions",
+            "preset": "fairy",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "mix",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "fairy",
+            "background": "#f7a8c4",
+            "panel": "#fff7fb",
+            "title": "#a8325f",
+            "text": "#6e3650",
+            "highlight": "#cf3d78",
+            "muted": "#6b4a5a",
+            "blobA": "#8cc7f0",
+            "blobB": "#ffe0ec"
+          }
+        }
+      ]
+    },
+    {
+      "key": "creatures",
+      "label": "Eevee & friends",
+      "fixedFont": false,
+      "toggles": [],
+      "elements": true,
+      "presets": [
+        {
+          "key": "all",
+          "label": "All, one per slide",
+          "theme": {
+            "design": "creatures",
+            "preset": "all",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "all",
+            "background": "#d9a066",
+            "panel": "#fffaf2",
+            "title": "#6b3f1d",
+            "text": "#5a3a22",
+            "highlight": "#b8612a",
+            "muted": "#5f4a3a",
+            "blobA": "#b97a41",
+            "blobB": "#f6e3c5"
+          }
+        },
+        {
+          "key": "normal",
+          "label": "Normal (Eevee)",
+          "theme": {
+            "design": "creatures",
+            "preset": "normal",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "normal",
+            "background": "#d9a066",
+            "panel": "#fffaf2",
+            "title": "#6b3f1d",
+            "text": "#5a3a22",
+            "highlight": "#b8612a",
+            "muted": "#5f4a3a",
+            "blobA": "#b97a41",
+            "blobB": "#f6e3c5"
+          }
+        },
+        {
+          "key": "fire",
+          "label": "Fire (Flareon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "fire",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "fire",
+            "background": "#f0642f",
+            "panel": "#fff6ee",
+            "title": "#a82a10",
+            "text": "#6b2a18",
+            "highlight": "#d93a12",
+            "muted": "#6b4436",
+            "blobA": "#ff9a2e",
+            "blobB": "#ffd45c"
+          }
+        },
+        {
+          "key": "water",
+          "label": "Water (Vaporeon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "water",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "water",
+            "background": "#2f9fd6",
+            "panel": "#f2fbff",
+            "title": "#0f5687",
+            "text": "#1d4a68",
+            "highlight": "#0b7bb8",
+            "muted": "#35566b",
+            "blobA": "#1b6fb3",
+            "blobB": "#9fe3f2"
+          }
+        },
+        {
+          "key": "electric",
+          "label": "Electric (Jolteon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "electric",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "electric",
+            "background": "#f7c81e",
+            "panel": "#fffdf0",
+            "title": "#7a5200",
+            "text": "#5c4608",
+            "highlight": "#b87500",
+            "muted": "#5e5228",
+            "blobA": "#f59f00",
+            "blobB": "#fff3a3"
+          }
+        },
+        {
+          "key": "psychic",
+          "label": "Psychic (Espeon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "psychic",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "psychic",
+            "background": "#c983d6",
+            "panel": "#fdf5ff",
+            "title": "#7a2f8f",
+            "text": "#5a3568",
+            "highlight": "#b5348f",
+            "muted": "#604a69",
+            "blobA": "#9a5fd0",
+            "blobB": "#f7b7dc"
+          }
+        },
+        {
+          "key": "dark",
+          "label": "Dark (Umbreon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "dark",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "dark",
+            "background": "#1d1f33",
+            "panel": "#282b45",
+            "title": "#ffd84d",
+            "text": "#e8e6f2",
+            "highlight": "#ffd84d",
+            "muted": "#cfcde0",
+            "blobA": "#3d4170",
+            "blobB": "#ffd84d"
+          }
+        },
+        {
+          "key": "grass",
+          "label": "Grass (Leafeon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "grass",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "grass",
+            "background": "#7dbb5a",
+            "panel": "#fbfdf0",
+            "title": "#3a6421",
+            "text": "#3e5527",
+            "highlight": "#4c7f1f",
+            "muted": "#4b5c3b",
+            "blobA": "#4d8f3c",
+            "blobB": "#e5dd9a"
+          }
+        },
+        {
+          "key": "ice",
+          "label": "Ice (Glaceon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "ice",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "ice",
+            "background": "#8fd3e8",
+            "panel": "#f6fdff",
+            "title": "#1f6285",
+            "text": "#2b5870",
+            "highlight": "#1b7fa6",
+            "muted": "#3f6172",
+            "blobA": "#4ea9cc",
+            "blobB": "#e2f7ff"
+          }
+        },
+        {
+          "key": "fairy",
+          "label": "Fairy (Sylveon)",
+          "theme": {
+            "design": "creatures",
+            "preset": "fairy",
+            "font": "rounded",
+            "grain": true,
+            "blobs": true,
+            "transition": "design",
+            "pictures": "design",
+            "logo": "design",
+            "mono": false,
+            "element": "fairy",
+            "background": "#f7a8c4",
+            "panel": "#fff7fb",
+            "title": "#a8325f",
+            "text": "#6e3650",
+            "highlight": "#cf3d78",
+            "muted": "#6b4a5a",
+            "blobA": "#8cc7f0",
+            "blobB": "#ffe0ec"
+          }
+        }
+      ]
+    }
+  ],
+  "fonts": {
+    "wide": "Wide (Unbounded)",
+    "condensed": "Condensed (Anton)",
+    "rounded": "Rounded (Fredoka)",
+    "chunky": "Chunky game (Lilita One)",
+    "bubbly": "Bubbly (Titan One)",
+    "comic": "Comic (Bangers)",
+    "brush": "Brush pen (Caveat Brush)",
+    "script": "Script (Pacifico)",
+    "arcade": "Arcade (Righteous)",
+    "street": "Street sign (Bungee)",
+    "future": "Futuristic (Orbitron)",
+    "sporty": "Sporty (Russo One)",
+    "pixel": "Pixel (Press Start 2P)"
+  },
+  "colorKeys": {
+    "background": "Background",
+    "panel": "Panels",
+    "title": "Titles",
+    "text": "Text",
+    "highlight": "Highlight",
+    "muted": "Body text",
+    "blobA": "Accent 1",
+    "blobB": "Accent 2"
+  },
+  "toggleKeys": {
+    "grain": "Film grain",
+    "blobs": "Glow blobs",
+    "mono": "Four-shade screen"
+  },
+  "transitions": [
+    {
+      "group": "Mixes and more",
+      "choices": {
+        "mix": "Normal mix",
+        "cursed": "Cursed mix",
+        "surprise": "Surprise mix (all)",
+        "design": "Matching the design",
+        "none": "None"
+      }
+    },
+    {
+      "group": "Normal",
+      "choices": {
+        "whip": "Whip pan",
+        "glitch": "Glitch",
+        "tiles": "Flipping tiles",
+        "shatter": "Shatter",
+        "portal": "Star portal",
+        "liquid": "Splash",
+        "drop": "Fall and bounce",
+        "twist": "Vortex",
+        "cube": "Spinning cube",
+        "slots": "Slot machine",
+        "fox": "Elemental fox",
+        "gift": "Gift",
+        "friends": "Eevee & friends (taking turns)",
+        "melt": "Meltdown",
+        "gum": "Chewing gum",
+        "noodles": "Spaghetti",
+        "clones": "Clone army",
+        "gotcha": "Gotcha (any ball)"
+      }
+    },
+    {
+      "group": "Gotcha with one ball",
+      "choices": {
+        "ball-poke": "Poké Ball",
+        "ball-great": "Great Ball",
+        "ball-ultra": "Ultra Ball",
+        "ball-master": "Master Ball",
+        "ball-premier": "Premier Ball",
+        "ball-luxury": "Luxury Ball",
+        "ball-safari": "Safari Ball",
+        "ball-beast": "Beast Ball"
+      }
+    },
+    {
+      "group": "Pulled by one creature",
+      "choices": {
+        "friends-normal": "Eevee",
+        "friends-fire": "Flareon",
+        "friends-water": "Vaporeon",
+        "friends-electric": "Jolteon",
+        "friends-psychic": "Espeon",
+        "friends-dark": "Umbreon",
+        "friends-grass": "Leafeon",
+        "friends-ice": "Glaceon",
+        "friends-fairy": "Sylveon"
+      }
+    },
+    {
+      "group": "Cursed",
+      "choices": {
+        "flush": "Flushed",
+        "kick": "Kicked out",
+        "bites": "Eaten",
+        "blink": "It's watching you",
+        "buffering": "Bad internet",
+        "crash": "Crash",
+        "popups": "Pop-up ads",
+        "captcha": "Captcha",
+        "ufo": "Abducted",
+        "cat": "Greedy cat",
+        "shredder": "Shredder",
+        "ad": "PokéCoins ad",
+        "hexe": "Bug Hexe"
+      }
+    }
+  ],
+  "tracks": {
+    "/music/morning-walk.mp3": "Morning walk",
+    "/music/victory-lap.mp3": "Victory lap",
+    "/music/campfire-glow.mp3": "Campfire glow",
+    "/music/night-raid.mp3": "Night raid"
+  },
+  "standardTrack": "/music/morning-walk.mp3",
+  "languages": {
+    "ar": "Arabic",
+    "bn": "Bengali",
+    "zh-Hans": "Chinese (Simplified)",
+    "zh-Hant": "Chinese (Traditional)",
+    "cs": "Czech",
+    "da": "Danish",
+    "nl": "Dutch",
+    "en": "English",
+    "fil": "Filipino",
+    "fi": "Finnish",
+    "fr": "French",
+    "de": "German",
+    "el": "Greek",
+    "he": "Hebrew",
+    "hi": "Hindi",
+    "hu": "Hungarian",
+    "id": "Indonesian",
+    "it": "Italian",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "ms": "Malay",
+    "nb": "Norwegian",
+    "pl": "Polish",
+    "pt-BR": "Portuguese (Brazil)",
+    "ro": "Romanian",
+    "ru": "Russian",
+    "es-419": "Spanish (Latin America)",
+    "es": "Spanish (Spain)",
+    "sv": "Swedish",
+    "th": "Thai",
+    "tr": "Turkish",
+    "uk": "Ukrainian",
+    "vi": "Vietnamese"
+  },
+  "blocks": {
+    "types": [
+      "text",
+      "image",
+      "emoji",
+      "shape"
+    ],
+    "shapes": {
+      "rect": "Rectangle",
+      "pill": "Pill",
+      "circle": "Circle",
+      "star": "Star",
+      "heart": "Heart"
+    },
+    "enters": {
+      "design": "Like the design",
+      "fade": "Fade in",
+      "pop": "Pop up",
+      "left": "From the left",
+      "right": "From the right",
+      "spin": "Spin",
+      "none": "Already there"
+    }
+  }
+}

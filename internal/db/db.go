@@ -126,3 +126,10 @@ func (d *DB) Close() error {
 	d.pool.Close()
 	return nil
 }
+
+// InTx runs change in a transaction. Its changes are kept when it returns no error.
+func (d *DB) InTx(ctx context.Context, change func(q *dbsqlc.Queries) error) error {
+	return pgx.BeginFunc(ctx, d.pool, func(tx pgx.Tx) error {
+		return change(d.Queries.WithTx(tx))
+	})
+}

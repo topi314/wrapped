@@ -6,8 +6,8 @@
 config.toml
 example.config.toml
 data
-service/backend/frontend/node_modules
-service/backend/frontend/.nuxt
-service/backend/frontend/.output
-service/backend/frontend/dist
+backend/frontend/node_modules
+backend/frontend/.nuxt
+backend/frontend/.output
+backend/frontend/dist
 deploy

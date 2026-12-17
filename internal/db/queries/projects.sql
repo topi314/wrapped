@@ -73,3 +73,24 @@ FROM projects
 WHERE published IS NULL
   AND updated_at < $1
 RETURNING id;
+
+-- name: GetDraftForUpdate :one
+-- Locks the project until the end of the transaction, so that changes one after another can't overwrite each other.
+SELECT draft, version
+FROM projects
+WHERE id = $1
+    FOR UPDATE;
+
+-- name: ReplaceDraft :one
+UPDATE projects
+SET title      = $2,
+    draft      = $3,
+    version    = version + 1,
+    updated_at = NOW()
+WHERE id = $1
+RETURNING version;
+
+-- name: GetVersion :one
+SELECT version
+FROM projects
+WHERE id = $1;

@@ -11,11 +11,11 @@ import (
 
 	"github.com/topi314/tint"
 
+	"github.com/topi314/wrapped/backend"
 	"github.com/topi314/wrapped/internal/config"
 	"github.com/topi314/wrapped/internal/log"
 	"github.com/topi314/wrapped/internal/otel"
 	"github.com/topi314/wrapped/internal/version"
-	"github.com/topi314/wrapped/service/backend"
 )
 
 func main() {
