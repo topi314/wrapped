@@ -122,10 +122,12 @@ const day = (time: number) => new Date(time).toLocaleDateString(undefined, { dat
       </section>
     </main>
 
-    <footer class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 border-t border-default px-4 py-6 text-sm text-muted">
-      <p>Made with ❤️ by <a href="https://github.com/topi314" class="underline hover:text-highlighted">topi314</a> &bullet; Source code available on <a href="https://github.com/topi314/wrapped" class="underline hover:text-highlighted">GitHub</a></p>
-      <NuxtLink to="/privacy" class="underline hover:text-highlighted">Privacy and takedowns</NuxtLink>
-      <UButton label="Support me on Ko-fi" icon="i-lucide-coffee" color="neutral" variant="outline" size="sm" class="sm:ms-auto" to="https://ko-fi.com/topi3141" target="_blank" rel="noreferrer" />
+    <footer class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-default px-5 pt-5 pb-6 text-center text-sm text-muted">
+      <p>Made with ❤️ by <a href="https://github.com/topi314" class="text-highlighted underline hover:no-underline">topi314</a> &bullet; Source code available on <a href="https://github.com/topi314/wrapped" class="text-highlighted underline hover:no-underline">GitHub</a></p>
+      <a href="https://ko-fi.com/topi3141" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-default bg-elevated px-3 py-1 text-highlighted hover:bg-accented">
+        <UIcon name="i-lucide-coffee" class="size-4" /> Support me on Ko-fi
+      </a>
+      <NuxtLink to="/privacy" class="basis-full text-xs hover:text-highlighted hover:underline">Privacy and takedowns</NuxtLink>
     </footer>
 
     <UModal
