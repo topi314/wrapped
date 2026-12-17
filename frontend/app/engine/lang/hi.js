@@ -25,7 +25,7 @@ export default {
     retreat: "वापसी",
     ability: "क्षमता",
     lookBack: "पीछे मुड़कर",
-    lookBackText: "साल में एक बार अपनी सारी Pokémon GO यादें मिलाएँ और सबसे अच्छी देखें।",
+    lookBackText: "साल में एक बार अपनी सारी यादें मिलाएँ और सबसे अच्छी देखें।",
     basic: "बेसिक",
     legendary: "लेजेंडरी",
     stage: "चरण {n}",

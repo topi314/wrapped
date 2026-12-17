@@ -25,7 +25,7 @@ export default {
     retreat: "odwrót",
     ability: "Zdolność",
     lookBack: "Wspomnienia",
-    lookBackText: "Raz w roku potasuj wszystkie wspomnienia z Pokémon GO i obejrzyj najlepsze.",
+    lookBackText: "Raz w roku potasuj wszystkie wspomnienia i obejrzyj najlepsze.",
     basic: "PODSTAWOWY",
     legendary: "LEGENDARNY",
     stage: "FAZA {n}",

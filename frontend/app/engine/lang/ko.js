@@ -25,7 +25,7 @@ export default {
     retreat: "후퇴",
     ability: "특성",
     lookBack: "돌아보기",
-    lookBackText: "1년에 한 번, Pokémon GO의 추억을 모두 섞고 가장 좋은 것을 본다.",
+    lookBackText: "1년에 한 번, 모든 추억을 섞고 가장 좋은 것을 본다.",
     basic: "기본",
     legendary: "전설",
     stage: "{n}진화",

@@ -25,7 +25,7 @@ export default {
     retreat: "terugtrekken",
     ability: "Vaardigheid",
     lookBack: "Terugblik",
-    lookBackText: "Schud één keer per jaar al je herinneringen aan Pokémon GO en bekijk de beste.",
+    lookBackText: "Schud één keer per jaar al je herinneringen en bekijk de beste.",
     basic: "BASIS",
     legendary: "LEGENDARISCH",
     stage: "FASE {n}",

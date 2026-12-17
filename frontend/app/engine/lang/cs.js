@@ -24,7 +24,7 @@ export default {
     retreat: "ústup",
     ability: "Schopnost",
     lookBack: "Ohlédnutí",
-    lookBackText: "Jednou za rok zamíchej všechny své vzpomínky na Pokémon GO a podívej se na ty nejlepší.",
+    lookBackText: "Jednou za rok zamíchej všechny své vzpomínky a podívej se na ty nejlepší.",
     basic: "ZÁKLADNÍ",
     legendary: "LEGENDÁRNÍ",
     stage: "FÁZE {n}",

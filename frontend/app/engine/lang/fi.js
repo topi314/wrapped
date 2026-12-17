@@ -24,7 +24,7 @@ export default {
     retreat: "perääntyminen",
     ability: "Kyky",
     lookBack: "Katse taakse",
-    lookBackText: "Sekoita kerran vuodessa kaikki Pokémon GO -muistosi ja katso parhaat.",
+    lookBackText: "Sekoita kerran vuodessa kaikki muistosi ja katso parhaat.",
     basic: "PERUS",
     legendary: "LEGENDAARINEN",
     stage: "VAIHE {n}",

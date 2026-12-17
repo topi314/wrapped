@@ -24,7 +24,7 @@ export default {
     retreat: "retragere",
     ability: "Abilitate",
     lookBack: "Privire înapoi",
-    lookBackText: "O dată pe an, amestecă toate amintirile tale din Pokémon GO și privește-le pe cele mai bune.",
+    lookBackText: "O dată pe an, amestecă toate amintirile tale și privește-le pe cele mai bune.",
     basic: "DE BAZĂ",
     legendary: "LEGENDAR",
     stage: "STADIUL {n}",

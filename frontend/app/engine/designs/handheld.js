@@ -70,7 +70,7 @@ function drawBody(r, ctx) {
     flame(ctx, W / 2 - 138, 1514, 40);
     ctx.fillStyle = dark;
     ctx.fill();
-    r.text(ctx, "CAMPFIRE", W / 2 + 18, 1517, {size: 40, color: dark, align: "center", baseline: "middle", maxWidth: 300});
+    r.text(ctx, "WRAPPED", W / 2 + 18, 1517, {size: 40, color: dark, align: "center", baseline: "middle", maxWidth: 300});
 
     // Hollows for the controls.
     ctx.fillStyle = mix(th.blobA, "#000000", 0.2);

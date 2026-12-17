@@ -25,7 +25,7 @@ export default {
     retreat: "撤退",
     ability: "特性",
     lookBack: "回顧",
-    lookBackText: "每年一次，洗混你所有的 Pokémon GO 回憶，觀看最精彩的部分。",
+    lookBackText: "每年一次，洗混你所有的回憶，觀看最精彩的部分。",
     basic: "基礎",
     legendary: "傳說",
     stage: "{n} 階進化",

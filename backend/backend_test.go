@@ -339,20 +339,48 @@ func TestSameOrigin(t *testing.T) {
 }
 
 func TestWithPreview(t *testing.T) {
-	page := `<html><head><title>Wrapped</title><meta name="viewport" content="x"><meta name="description" content="general"><meta property="og:title" content="Wrapped"></head><body><title>svg</title></body></html>`
-	got := withPreview(page, `"><script>alert(1)</script>$1`, "https://wrapped.example/s/abc", "https://wrapped.example/p?v=1&x=2")
-	for _, bad := range []string{"<script>", `content="general"`, "<title>Wrapped</title>"} {
+	page := `<html><head><title>Wrapped</title><meta name="viewport" content="x"><meta name="theme-color" content="#131218" media="(prefers-color-scheme: dark)"><meta name="description" content="general"><meta property="og:title" content="Wrapped"></head><body><title>svg</title></body></html>`
+	got := withPreview(page, preview{
+		Title:       `"><script>alert(1)</script>$1`,
+		Description: "3 slides. Tap to watch.",
+		URL:         "https://wrapped.example/s/abc",
+		Image:       "https://wrapped.example/p?v=1&x=2",
+		Color:       "#d4f07a",
+	})
+	for _, bad := range []string{"<script>", `content="general"`, "<title>Wrapped</title>", `content="#131218"`} {
 		if strings.Contains(got, bad) {
 			t.Errorf("page still has %q: %s", bad, got)
 		}
 	}
-	for _, want := range []string{`name="viewport"`, `og:url" content="https://wrapped.example/s/abc"`, `&lt;script&gt;alert(1)&lt;/script&gt;$1`, "v=1&amp;x=2", "<body><title>svg</title>"} {
+	for _, want := range []string{`name="viewport"`, `og:url" content="https://wrapped.example/s/abc"`, `&lt;script&gt;alert(1)&lt;/script&gt;$1`, "v=1&amp;x=2", "<body><title>svg</title>", `name="theme-color" content="#d4f07a"`, `og:description" content="3 slides. Tap to watch."`} {
 		if !strings.Contains(got, want) {
 			t.Errorf("page is missing %q: %s", want, got)
 		}
 	}
-	if strings.Contains(withPreview(page, "x", "y", ""), "og:image") {
+	plain := withPreview(page, preview{Title: "x", URL: "y", Color: `red"><script>`})
+	if strings.Contains(plain, "og:image") {
 		t.Error("a page without a picture has one")
+	}
+	if !strings.Contains(plain, `content="#131218"`) || strings.Contains(plain, "<script>") {
+		t.Errorf("a wrapped without a valid color changed the colors of the site: %s", plain)
+	}
+}
+
+func TestDescribe(t *testing.T) {
+	for _, test := range []struct {
+		slides, seconds int
+		music           bool
+		want            string
+	}{
+		{0, 0, false, "Tap to watch this wrapped."},
+		{1, 5, false, "1 slide, 5 seconds. Tap to watch."},
+		{9, 45, true, "9 slides, 45 seconds, with music. Tap to watch."},
+		{12, 60, true, "12 slides, about 1 minute, with music. Tap to watch."},
+		{30, 150, false, "30 slides, about 3 minutes. Tap to watch."},
+	} {
+		if got := describe(test.slides, test.seconds, test.music); got != test.want {
+			t.Errorf("describe(%d, %d, %v) = %q, want %q", test.slides, test.seconds, test.music, got, test.want)
+		}
 	}
 }
 

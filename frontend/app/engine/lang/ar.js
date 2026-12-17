@@ -25,7 +25,7 @@ export default {
     retreat: "انسحاب",
     ability: "قدرة",
     lookBack: "نظرة إلى الوراء",
-    lookBackText: "مرة كل عام، اخلط كل ذكرياتك في Pokémon GO وشاهد أجملها.",
+    lookBackText: "مرة كل عام، اخلط كل ذكرياتك وشاهد أجملها.",
     basic: "أساسي",
     legendary: "أسطوري",
     stage: "المرحلة {n}",

@@ -196,7 +196,7 @@ function drawCard(r, ctx, lt) {
     // The small print: artist, number in the collection and rarity.
     const y = BATTLE + 72;
     const print = {size: 25, color: alpha(th.muted, 0.9), baseline: "middle"};
-    r.text(ctx, "Illus. Campfire Tools", inside.x + 30, y, {...print, maxWidth: 360});
+    r.text(ctx, "Illus. Wrapped", inside.x + 30, y, {...print, maxWidth: 360});
     const number = `${String(r.index + 1).padStart(3, "0")}/${String(r.slides.length).padStart(3, "0")}`;
     r.text(ctx, number, W - inside.x - 72, y, {...print, size: 28, align: "right", maxWidth: 200});
     ctx.fillStyle = th.muted;

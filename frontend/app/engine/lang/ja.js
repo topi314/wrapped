@@ -25,7 +25,7 @@ export default {
     retreat: "にげる",
     ability: "特性",
     lookBack: "振り返り",
-    lookBackText: "1年に1回、Pokémon GOの思い出をすべて切って、最高のものを見る。",
+    lookBackText: "1年に1回、すべての思い出を切って、最高のものを見る。",
     basic: "たね",
     legendary: "伝説",
     stage: "{n}進化",

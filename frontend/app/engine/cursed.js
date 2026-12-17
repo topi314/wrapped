@@ -8,9 +8,9 @@ let bitten = null;
 
 // BALLS are the balls to catch slides with. mark draws what is on the upper half, from -1 to 1.
 const BALLS = {
-    poke: {label: "Poké Ball", top: "#e3342f"},
+    poke: {label: "Red ball", top: "#e3342f"},
     great: {
-        label: "Great Ball",
+        label: "Blue ball",
         top: "#2f7fd1",
         mark(ctx) {
             for (const side of [-1, 1]) {
@@ -19,7 +19,7 @@ const BALLS = {
         },
     },
     ultra: {
-        label: "Ultra Ball",
+        label: "Black ball",
         top: "#2c2d33",
         mark(ctx) {
             for (const side of [-1, 1]) {
@@ -29,7 +29,7 @@ const BALLS = {
         },
     },
     master: {
-        label: "Master Ball",
+        label: "Purple ball",
         top: "#7b3fb5",
         sure: true,
         mark(ctx) {
@@ -45,9 +45,9 @@ const BALLS = {
             ctx.stroke();
         },
     },
-    premier: {label: "Premier Ball", top: "#fbfbf8", band: "#e3342f"},
+    premier: {label: "White ball", top: "#fbfbf8", band: "#e3342f"},
     luxury: {
-        label: "Luxury Ball",
+        label: "Gold ball",
         top: "#26262b",
         bottom: "#26262b",
         band: "#e0b040",
@@ -57,7 +57,7 @@ const BALLS = {
         },
     },
     safari: {
-        label: "Safari Ball",
+        label: "Green ball",
         top: "#5f8f3e",
         mark(ctx) {
             for (const [x, y, size, color] of [[-0.55, -0.4, 0.26, "#3f6b2c"], [0.1, -0.75, 0.24, "#c9b56a"], [0.62, -0.38, 0.3, "#3f6b2c"], [-0.2, -0.36, 0.16, "#c9b56a"], [-0.5, -0.85, 0.2, "#8a6a3a"], [0.5, -0.8, 0.16, "#8a6a3a"]]) {
@@ -68,7 +68,7 @@ const BALLS = {
         },
     },
     beast: {
-        label: "Beast Ball",
+        label: "Night ball",
         top: "#2456b8",
         bottom: "#2456b8",
         band: "#12234f",
@@ -538,7 +538,7 @@ export const cursed = ({slides, backdrop, colors}) => ({
                     }
                 }
             }
-            r.text(ctx, "Stop code: SKIPPED TOO MANY RAID HOURS", x + size * 23 + 40, y + 230, {...white, size: 40, maxWidth: W - 2 * x - size * 23 - 40, maxLines: 5, lineHeight: 1.25});
+            r.text(ctx, "Stop code: TOO MANY TABS OPEN", x + size * 23 + 40, y + 230, {...white, size: 40, maxWidth: W - 2 * x - size * 23 - 40, maxLines: 5, lineHeight: 1.25});
         },
     },
 
@@ -554,12 +554,12 @@ export const cursed = ({slides, backdrop, colors}) => ({
             const [from, to] = slides(r, index, lt);
             ctx.drawImage(t < 0.6 ? from : to, 0, 0);
             const ads = [
-                ["FREE RAID PASSES!!!", "Click here, this is totally real"],
-                ["CONGRATULATIONS!", "You are the 1,000,000th trainer"],
-                ["WARNING", "Your PC has 47 shinies"],
-                ["Doctors hate this trainer", "One weird trick to catch them all"],
+                ["FREE CONCERT TICKETS!!!", "Click here, this is totally real"],
+                ["CONGRATULATIONS!", "You are the 1,000,000th visitor"],
+                ["WARNING", "Your PC has 47 viruses"],
+                ["Doctors hate this person", "One weird trick to sleep 4 hours"],
                 ["Your storage is full", "Buy more storage for your storage"],
-                ["Download more RAM", "Remote Access Mons"],
+                ["Download more RAM", "It is free, trust us"],
                 ["Are you sure?", "Really sure? Like, really really?"],
             ];
             const count = 30;
@@ -608,7 +608,7 @@ export const cursed = ({slides, backdrop, colors}) => ({
             ctx.fillRect(x + 20, y + 20, w - 40, 215);
             const white = {color: "#ffffff", maxWidth: w - 110};
             r.text(ctx, "Select all squares with", x + 52, y + 48, {...white, size: 42});
-            r.text(ctx, ["touched grass", "rare candy", "a legendary"][index % 3], x + 52, y + 104, {...white, size: 84});
+            r.text(ctx, ["touched grass", "free pizza", "a good night's sleep"][index % 3], x + 52, y + 104, {...white, size: 84});
             for (let i = 0; i < 9; i++) {
                 const cx = x + 20 + (i % 3) * (cell + 10);
                 const cy = y + 250 + Math.floor(i / 3) * (cell + 10);
@@ -761,7 +761,7 @@ export const cursed = ({slides, backdrop, colors}) => ({
     },
 
     ad: {
-        label: "PokéCoins ad",
+        label: "Coins ad",
         time: 3,
         lead: 0.4,
         draw(r, ctx, index, lt, t) {
@@ -795,9 +795,9 @@ export const cursed = ({slides, backdrop, colors}) => ({
             const beat = 1 + 0.05 * Math.sin(t * 60);
             coin(ctx, W / 2, H * 0.43, 215 * beat, t * 9);
             const [big, small] = [
-                ["FREE PokéCoins!!!", "Just hold this gym until spring."],
-                ["Get rich with PokéCoins!", "50 a day. Retire in only 4,000 years."],
-                ["0 PokéCoins left!", "Your wallet wants to battle."],
+                ["FREE COINS!!!", "Just watch 900 ads first."],
+                ["Get rich with coins!", "50 a day. Retire in only 4,000 years."],
+                ["0 coins left!", "Your wallet is crying."],
             ][index % 3];
             ctx.save();
             ctx.translate(W / 2, H * 0.1);

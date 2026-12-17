@@ -24,7 +24,7 @@ export default {
     retreat: "urong",
     ability: "Kakayahan",
     lookBack: "Pagbabalik-tanaw",
-    lookBackText: "Minsan sa isang taon, balasahin ang lahat ng alaala mo sa Pokémon GO at panoorin ang pinakamaganda.",
+    lookBackText: "Minsan sa isang taon, balasahin ang lahat ng alaala mo at panoorin ang pinakamaganda.",
     basic: "BASIC",
     legendary: "MAALAMAT",
     stage: "YUGTO {n}",

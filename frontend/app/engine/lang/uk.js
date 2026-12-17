@@ -24,7 +24,7 @@ export default {
     retreat: "відступ",
     ability: "Здібність",
     lookBack: "Спогади",
-    lookBackText: "Раз на рік перетасуйте всі спогади про Pokémon GO і подивіться найкращі.",
+    lookBackText: "Раз на рік перетасуйте всі спогади і подивіться найкращі.",
     basic: "БАЗОВИЙ",
     legendary: "ЛЕГЕНДАРНИЙ",
     stage: "СТАДІЯ {n}",

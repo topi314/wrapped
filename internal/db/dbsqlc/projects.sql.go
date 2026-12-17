@@ -173,8 +173,18 @@ func (q *Queries) GetShare(ctx context.Context, id string) (GetShareRow, error) 
 }
 
 const getShareInfo = `-- name: GetShareInfo :one
-SELECT published_title, published_at, (poster IS NOT NULL)::BOOLEAN AS has_poster
-FROM projects
+SELECT published_title,
+       published_at,
+       (poster IS NOT NULL)::BOOLEAN                                         AS has_poster,
+       COALESCE(published -> 'theme' ->> 'highlight', '')::TEXT              AS color,
+       (COALESCE(published -> 'music' ->> 'source', 'none') <> 'none')::BOOLEAN AS has_music,
+       visible.slides::INT                                                    AS slides,
+       visible.seconds::INT                                                   AS seconds
+FROM projects,
+     LATERAL (SELECT count(*) AS slides,
+                     COALESCE(sum(COALESCE((s ->> 'seconds')::NUMERIC, (published ->> 'seconds')::NUMERIC, 5)), 0) AS seconds
+              FROM jsonb_array_elements(COALESCE(published -> 'slides', '[]'::JSONB)) s
+              WHERE NOT COALESCE((s ->> 'hidden')::BOOLEAN, FALSE)) visible
 WHERE id = $1
   AND published IS NOT NULL
 `
@@ -183,12 +193,25 @@ type GetShareInfoRow struct {
 	PublishedTitle pgtype.Text
 	PublishedAt    pgtype.Timestamptz
 	HasPoster      bool
+	Color          string
+	HasMusic       bool
+	Slides         int32
+	Seconds        int32
 }
 
+// What link previews say about a wrapped: its visible slides, about how long it runs, its color and if it has music.
 func (q *Queries) GetShareInfo(ctx context.Context, id string) (GetShareInfoRow, error) {
 	row := q.db.QueryRow(ctx, getShareInfo, id)
 	var i GetShareInfoRow
-	err := row.Scan(&i.PublishedTitle, &i.PublishedAt, &i.HasPoster)
+	err := row.Scan(
+		&i.PublishedTitle,
+		&i.PublishedAt,
+		&i.HasPoster,
+		&i.Color,
+		&i.HasMusic,
+		&i.Slides,
+		&i.Seconds,
+	)
 	return i, err
 }
 

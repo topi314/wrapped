@@ -24,7 +24,7 @@ export default {
     retreat: "tilbagetog",
     ability: "Evne",
     lookBack: "Tilbageblik",
-    lookBackText: "Bland alle dine minder fra Pokémon GO én gang om året, og se de bedste.",
+    lookBackText: "Bland alle dine minder én gang om året, og se de bedste.",
     basic: "BASIS",
     legendary: "LEGENDARISK",
     stage: "TRIN {n}",

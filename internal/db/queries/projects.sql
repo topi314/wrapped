@@ -56,8 +56,19 @@ WHERE id = $1
   AND published IS NOT NULL;
 
 -- name: GetShareInfo :one
-SELECT published_title, published_at, (poster IS NOT NULL)::BOOLEAN AS has_poster
-FROM projects
+-- What link previews say about a wrapped: its visible slides, about how long it runs, its color and if it has music.
+SELECT published_title,
+       published_at,
+       (poster IS NOT NULL)::BOOLEAN                                         AS has_poster,
+       COALESCE(published -> 'theme' ->> 'highlight', '')::TEXT              AS color,
+       (COALESCE(published -> 'music' ->> 'source', 'none') <> 'none')::BOOLEAN AS has_music,
+       visible.slides::INT                                                    AS slides,
+       visible.seconds::INT                                                   AS seconds
+FROM projects,
+     LATERAL (SELECT count(*) AS slides,
+                     COALESCE(sum(COALESCE((s ->> 'seconds')::NUMERIC, (published ->> 'seconds')::NUMERIC, 5)), 0) AS seconds
+              FROM jsonb_array_elements(COALESCE(published -> 'slides', '[]'::JSONB)) s
+              WHERE NOT COALESCE((s ->> 'hidden')::BOOLEAN, FALSE)) visible
 WHERE id = $1
   AND published IS NOT NULL;
 

@@ -25,7 +25,7 @@ export default {
     retreat: "geri çekilme",
     ability: "Yetenek",
     lookBack: "Geriye bakış",
-    lookBackText: "Yılda bir kez tüm Pokémon GO anılarını karıştır ve en iyilerini izle.",
+    lookBackText: "Yılda bir kez tüm anılarını karıştır ve en iyilerini izle.",
     basic: "TEMEL",
     legendary: "EFSANEVİ",
     stage: "AŞAMA {n}",

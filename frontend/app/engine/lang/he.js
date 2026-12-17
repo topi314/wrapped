@@ -24,7 +24,7 @@ export default {
     retreat: "נסיגה",
     ability: "יכולת",
     lookBack: "מבט לאחור",
-    lookBackText: "פעם בשנה, ערבבו את כל הזיכרונות מ-Pokémon GO וצפו בטובים ביותר.",
+    lookBackText: "פעם בשנה, ערבבו את כל הזיכרונות וצפו בטובים ביותר.",
     basic: "בסיסי",
     legendary: "אגדי",
     stage: "שלב {n}",

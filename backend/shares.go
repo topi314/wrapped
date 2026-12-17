@@ -75,36 +75,94 @@ func (s *Server) sharePage(site http.Handler, index []byte) http.HandlerFunc {
 			// Chats keep pictures for long, so a new version needs a new address.
 			image = s.Config.Backend.PublicURL + "/api/shares/" + id + "/poster?v=" + strconv.FormatInt(share.PublishedAt.Time.Unix(), 10)
 		}
-		_, _ = w.Write([]byte(withPreview(string(index), share.PublishedTitle.String, s.Config.Backend.PublicURL+"/s/"+id, image)))
+		_, _ = w.Write([]byte(withPreview(string(index), preview{
+			Title:       share.PublishedTitle.String,
+			Description: describe(int(share.Slides), int(share.Seconds), share.HasMusic),
+			URL:         s.Config.Backend.PublicURL + "/s/" + id,
+			Image:       image,
+			Color:       share.Color,
+		})))
 	}
 }
 
 // previewTags finds the title and the general preview of the website, see nuxt.config.ts.
 var previewTags = regexp.MustCompile(`<title>[^<]*</title>|<meta (?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>`)
 
+// colorTags finds the colors of the website, which are replaced when a wrapped has its own.
+var colorTags = regexp.MustCompile(`<meta name="theme-color"[^>]*>`)
+
+// preview is what chats and social media show for a link.
+type preview struct {
+	Title       string
+	Description string
+	URL         string
+	// Image is the address of a 1200 × 630 picture, empty without one.
+	Image string
+	// Color is the highlight of the design, which Discord shows as the stripe of the preview.
+	Color string
+}
+
+// describe says what to expect, like "12 slides, about 1 minute, with music. Tap to watch."
+func describe(slides int, seconds int, music bool) string {
+	parts := make([]string, 0, 3)
+	switch slides {
+	case 0:
+	case 1:
+		parts = append(parts, "1 slide")
+	default:
+		parts = append(parts, strconv.Itoa(slides)+" slides")
+	}
+	if seconds > 0 {
+		if minutes := (seconds + 30) / 60; minutes <= 1 && seconds < 75 {
+			if seconds < 50 {
+				parts = append(parts, strconv.Itoa(seconds)+" seconds")
+			} else {
+				parts = append(parts, "about 1 minute")
+			}
+		} else {
+			parts = append(parts, "about "+strconv.Itoa(minutes)+" minutes")
+		}
+	}
+	if music {
+		parts = append(parts, "with music")
+	}
+	if len(parts) == 0 {
+		return "Tap to watch this wrapped."
+	}
+	return strings.Join(parts, ", ") + ". Tap to watch."
+}
+
 // withPreview replaces the general preview of a page. Without an image it has none.
-func withPreview(page string, title string, url string, image string) string {
+func withPreview(page string, p preview) string {
 	var tags strings.Builder
-	_, _ = fmt.Fprintf(&tags, "<title>%s</title>", html.EscapeString(title))
+	_, _ = fmt.Fprintf(&tags, "<title>%s</title>", html.EscapeString(p.Title))
 	tag := func(kind string, name string, content string) {
 		_, _ = fmt.Fprintf(&tags, `<meta %s="%s" content="%s">`, kind, name, html.EscapeString(content))
 	}
-	const description = "Tap to watch this wrapped."
-	tag("name", "description", description)
+	tag("name", "description", p.Description)
 	tag("property", "og:type", "website")
 	tag("property", "og:site_name", "Wrapped")
-	tag("property", "og:title", title)
-	tag("property", "og:description", description)
-	tag("property", "og:url", url)
-	if image != "" {
-		tag("property", "og:image", image)
+	tag("property", "og:title", p.Title)
+	tag("property", "og:description", p.Description)
+	tag("property", "og:url", p.URL)
+	if p.Image != "" {
+		tag("property", "og:image", p.Image)
+		tag("property", "og:image:type", "image/jpeg")
 		tag("property", "og:image:width", "1200")
 		tag("property", "og:image:height", "630")
+		tag("property", "og:image:alt", "The first slides of "+p.Title)
 		tag("name", "twitter:card", "summary_large_image")
+	}
+	if hexColor.MatchString(p.Color) {
+		tag("name", "theme-color", p.Color)
 	}
 	head, rest, found := strings.Cut(page, "</head>")
 	if !found {
 		return page
 	}
-	return previewTags.ReplaceAllString(head, "") + tags.String() + "</head>" + rest
+	head = previewTags.ReplaceAllString(head, "")
+	if hexColor.MatchString(p.Color) {
+		head = colorTags.ReplaceAllString(head, "")
+	}
+	return head + tags.String() + "</head>" + rest
 }

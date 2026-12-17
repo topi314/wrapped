@@ -25,7 +25,7 @@ export default {
     retreat: "retreat",
     ability: "Ability",
     lookBack: "Look back",
-    lookBackText: "Once every year, shuffle all your Pokémon GO memories and watch the best ones.",
+    lookBackText: "Once every year, shuffle all your memories and watch the best ones.",
     basic: "BASIC",
     legendary: "LEGENDARY",
     stage: "STAGE {n}",

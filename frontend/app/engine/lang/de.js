@@ -25,7 +25,7 @@ export default {
     retreat: "Rückzug",
     ability: "Fähigkeit",
     lookBack: "Rückblick",
-    lookBackText: "Mische einmal im Jahr alle deine Erinnerungen an Pokémon GO und schau dir die besten an.",
+    lookBackText: "Mische einmal im Jahr alle deine Erinnerungen und schau dir die besten an.",
     basic: "BASIS",
     legendary: "LEGENDÄR",
     stage: "PHASE {n}",

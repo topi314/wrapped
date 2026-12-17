@@ -24,7 +24,7 @@ export default {
     retreat: "পিছু হটা",
     ability: "ক্ষমতা",
     lookBack: "ফিরে দেখা",
-    lookBackText: "বছরে একবার তোমার সব Pokémon GO স্মৃতি মিশিয়ে সেরাগুলো দেখো।",
+    lookBackText: "বছরে একবার তোমার সব স্মৃতি মিশিয়ে সেরাগুলো দেখো।",
     basic: "বেসিক",
     legendary: "কিংবদন্তি",
     stage: "ধাপ {n}",

@@ -25,7 +25,7 @@ export default {
     retreat: "recuo",
     ability: "Habilidade",
     lookBack: "Olhar para trás",
-    lookBackText: "Uma vez por ano, embaralhe todas as suas lembranças de Pokémon GO e veja as melhores.",
+    lookBackText: "Uma vez por ano, embaralhe todas as suas lembranças e veja as melhores.",
     basic: "BÁSICO",
     legendary: "LENDÁRIO",
     stage: "ESTÁGIO {n}",

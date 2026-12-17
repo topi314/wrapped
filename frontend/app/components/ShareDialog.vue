@@ -32,9 +32,14 @@ async function run(name: string, action: () => Promise<void>, done: string) {
   }
 }
 
-// poster makes the picture for link previews: the first slide in front of a blurred copy of itself.
+// poster makes the picture for link previews: the first slide in front, the next two fanned out behind it like cards,
+// all on a blurred copy of the first.
 async function poster(): Promise<string> {
-  const cover = await player.picture(0, 540);
+  const count = Math.min(player.state.count, 3);
+  // One after the other, since they share the canvas of the player.
+  const slides: HTMLCanvasElement[] = [];
+  for (let i = 0; i < count; i++) slides.push(await player.picture(i, 540));
+  const cover = slides[0]!;
   const canvas = document.createElement("canvas");
   canvas.width = 1200;
   canvas.height = 630;
@@ -46,12 +51,30 @@ async function poster(): Promise<string> {
   small.getContext("2d")!.drawImage(cover, 0, 0, 12, 21);
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(small, 0, 4, 12, 12, -60, -60, 1320, 750);
-  ctx.fillStyle = "rgba(10, 8, 18, 0.35)";
+  ctx.fillStyle = "rgba(10, 8, 18, 0.4)";
   ctx.fillRect(0, 0, 1200, 630);
-  const w = (570 * cover.width) / cover.height;
-  ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
-  ctx.shadowBlur = 40;
-  ctx.drawImage(cover, 600 - w / 2, 30, w, 570);
+
+  const card = (slide: HTMLCanvasElement, x: number, height: number, angle: number) => {
+    const width = (height * slide.width) / slide.height;
+    const radius = height * 0.035;
+    ctx.save();
+    ctx.translate(x, 330);
+    ctx.rotate((angle * Math.PI) / 180);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 8;
+    ctx.beginPath();
+    ctx.roundRect(-width / 2, -height / 2, width, height, radius);
+    ctx.fillStyle = "#000";
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.clip();
+    ctx.drawImage(slide, -width / 2, -height / 2, width, height);
+    ctx.restore();
+  };
+  if (slides[2]) card(slides[2], 600 + 250, 480, 10);
+  if (slides[1]) card(slides[1], slides[2] ? 600 - 250 : 600 + 230, 480, slides[2] ? -10 : 9);
+  card(cover, 600, 570, 0);
   return canvas.toDataURL("image/jpeg", 0.85).split(",")[1]!;
 }
 

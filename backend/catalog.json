@@ -3013,14 +3013,14 @@
     {
       "group": "Gotcha with one ball",
       "choices": {
-        "ball-poke": "Poké Ball",
-        "ball-great": "Great Ball",
-        "ball-ultra": "Ultra Ball",
-        "ball-master": "Master Ball",
-        "ball-premier": "Premier Ball",
-        "ball-luxury": "Luxury Ball",
-        "ball-safari": "Safari Ball",
-        "ball-beast": "Beast Ball"
+        "ball-poke": "Red ball",
+        "ball-great": "Blue ball",
+        "ball-ultra": "Black ball",
+        "ball-master": "Purple ball",
+        "ball-premier": "White ball",
+        "ball-luxury": "Gold ball",
+        "ball-safari": "Green ball",
+        "ball-beast": "Night ball"
       }
     },
     {
@@ -3051,7 +3051,7 @@
         "ufo": "Abducted",
         "cat": "Greedy cat",
         "shredder": "Shredder",
-        "ad": "PokéCoins ad",
+        "ad": "Coins ad",
         "hexe": "Bug Hexe"
       }
     }

@@ -25,7 +25,7 @@ export default {
     retreat: "retraite",
     ability: "Talent",
     lookBack: "Rétrospective",
-    lookBackText: "Une fois par an, mélangez tous vos souvenirs de Pokémon GO et regardez les meilleurs.",
+    lookBackText: "Une fois par an, mélangez tous vos souvenirs et regardez les meilleurs.",
     basic: "DE BASE",
     legendary: "LÉGENDAIRE",
     stage: "NIVEAU {n}",

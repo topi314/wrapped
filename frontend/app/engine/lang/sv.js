@@ -24,7 +24,7 @@ export default {
     retreat: "reträtt",
     ability: "Förmåga",
     lookBack: "Tillbakablick",
-    lookBackText: "Blanda alla dina minnen från Pokémon GO en gång om året och titta på de bästa.",
+    lookBackText: "Blanda alla dina minnen en gång om året och titta på de bästa.",
     basic: "BAS",
     legendary: "LEGENDARISK",
     stage: "STEG {n}",

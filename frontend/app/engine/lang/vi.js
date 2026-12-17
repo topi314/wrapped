@@ -25,7 +25,7 @@ export default {
     retreat: "rút lui",
     ability: "Kỹ năng",
     lookBack: "Nhìn lại",
-    lookBackText: "Mỗi năm một lần, xáo trộn mọi kỷ niệm Pokémon GO của bạn và xem những điều đẹp nhất.",
+    lookBackText: "Mỗi năm một lần, xáo trộn mọi kỷ niệm của bạn và xem những điều đẹp nhất.",
     basic: "CƠ BẢN",
     legendary: "HUYỀN THOẠI",
     stage: "GIAI ĐOẠN {n}",

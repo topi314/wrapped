@@ -24,7 +24,7 @@ export default {
     retreat: "undur",
     ability: "Kebolehan",
     lookBack: "Imbas kembali",
-    lookBackText: "Sekali setahun, kocok semua kenangan Pokémon GO anda dan tonton yang terbaik.",
+    lookBackText: "Sekali setahun, kocok semua kenangan anda dan tonton yang terbaik.",
     basic: "ASAS",
     legendary: "LEGENDA",
     stage: "TAHAP {n}",

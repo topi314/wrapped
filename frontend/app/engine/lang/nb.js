@@ -24,7 +24,7 @@ export default {
     retreat: "retrett",
     ability: "Evne",
     lookBack: "Tilbakeblikk",
-    lookBackText: "Stokk alle minnene dine fra Pokémon GO én gang i året, og se de beste.",
+    lookBackText: "Stokk alle minnene dine én gang i året, og se de beste.",
     basic: "BASIS",
     legendary: "LEGENDARISK",
     stage: "TRINN {n}",

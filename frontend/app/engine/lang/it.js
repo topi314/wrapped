@@ -25,7 +25,7 @@ export default {
     retreat: "ritirata",
     ability: "Abilità",
     lookBack: "Uno sguardo indietro",
-    lookBackText: "Una volta all'anno, mischia tutti i tuoi ricordi di Pokémon GO e guarda i migliori.",
+    lookBackText: "Una volta all'anno, mischia tutti i tuoi ricordi e guarda i migliori.",
     basic: "BASE",
     legendary: "LEGGENDARIO",
     stage: "FASE {n}",

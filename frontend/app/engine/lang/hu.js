@@ -24,7 +24,7 @@ export default {
     retreat: "visszavonulás",
     ability: "Képesség",
     lookBack: "Visszatekintés",
-    lookBackText: "Évente egyszer keverd meg az összes Pokémon GO-emlékedet, és nézd meg a legjobbakat.",
+    lookBackText: "Évente egyszer keverd meg az összes emlékedet, és nézd meg a legjobbakat.",
     basic: "ALAP",
     legendary: "LEGENDÁS",
     stage: "{n}. SZINT",
