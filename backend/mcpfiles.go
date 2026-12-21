@@ -75,10 +75,12 @@ func (s *Server) addUploadFileTool(server *mcp.Server) {
 		"required": []string{"edit_link", "file"},
 	}
 	server.AddTool(&mcp.Tool{
-		Name:        uploadFileTool,
-		Title:       "Upload a picture or song",
-		Description: "Adds a picture or song the user picked to the wrapped and returns its id, for the slides or the music.",
-		InputSchema: schema,
+		Name:         uploadFileTool,
+		Title:        "Upload a picture or song",
+		Description:  "Adds a picture or song the user picked to the wrapped and returns its id, for the slides or the music.",
+		InputSchema:  schema,
+		OutputSchema: outputSchema[fileOutput](),
+		Annotations:  hints(false, false, false, false),
 	}, s.toolUploadFile)
 }
 
@@ -196,7 +198,7 @@ func (s *Server) inlineUpload(ctx context.Context, project string, file fileInpu
 	if _, err = s.storeAsset(ctx, project, id, body, file.Size); err != nil {
 		return toolError(ctx, err)
 	}
-	return toolResult(fileAnswer(id))
+	return structured(fileAnswer(id))
 }
 
 // finishUpload answers the retry after an upload link was used.
@@ -210,7 +212,7 @@ func (s *Server) finishUpload(ctx context.Context, req *mcp.CallToolRequest, arg
 		return toolError(ctx, userError{errors.New("the file didn't arrive, so nothing was added")}), nil
 	}
 	// Running this twice is harmless: it answers with the same file.
-	return toolResult(fileAnswer(asset)), nil
+	return structured(fileAnswer(asset)), nil
 }
 
 // uploadState is what the retry has to know. It is encrypted, so the client can neither read nor change it.

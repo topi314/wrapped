@@ -53,7 +53,7 @@ func (s *Server) editLink(id string, token string) string {
 	return fmt.Sprintf("%s/edit/%s#%s", s.Config.Backend.PublicURL, id, token)
 }
 
-// toolResult is what every tool answers, as JSON for the AI.
+// toolResult answers with JSON for the AI. Tools with typed answers return those instead, see mcpschema.go.
 func toolResult(v any) *mcp.CallToolResult {
 	data, _ := json.MarshalIndent(v, "", " ")
 	return &mcp.CallToolResult{Content: []mcp.Content{&mcp.TextContent{Text: string(data)}}}
@@ -88,7 +88,16 @@ func isUserError(err error) bool {
 }
 
 func (s *Server) newMCPServer() *mcp.Server {
-	server := mcp.NewServer(&mcp.Implementation{Name: "wrapped", Title: "Wrapped", Version: s.Version}, &mcp.ServerOptions{
+	server := mcp.NewServer(&mcp.Implementation{
+		Name:       "wrapped",
+		Title:      "Wrapped",
+		Version:    s.Version,
+		WebsiteURL: s.Config.Backend.PublicURL,
+		Icons: []mcp.Icon{
+			{Source: s.Config.Backend.PublicURL + "/apple-touch-icon.png", MIMEType: "image/png", Sizes: []string{"180x180"}},
+			{Source: s.Config.Backend.PublicURL + "/favicon.png", MIMEType: "image/png", Sizes: []string{"64x64"}},
+		},
+	}, &mcp.ServerOptions{
 		Instructions: mcpInstructions,
 		Capabilities: &mcp.ServerCapabilities{
 			Tools: &mcp.ToolCapabilities{},
@@ -97,17 +106,21 @@ func (s *Server) newMCPServer() *mcp.Server {
 			},
 		},
 	})
-	readOnly := &mcp.ToolAnnotations{ReadOnlyHint: true}
+	// Every tool states all four hints, since some directories reject tools that leave one out.
+	readOnly := hints(true, false, true, false)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_guide",
+		InputSchema: inputSchema[guideInput](s.catalog),
 		Title:       "Read the guide",
 		Description: "Lists the layouts of slides with their fields, and the designs, color presets, transitions, fonts, music and languages. Read it before making a wrapped.",
 		Annotations: readOnly,
 	}, s.toolGuide)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "create_wrapped",
+		InputSchema: inputSchema[createInput](s.catalog),
 		Title:       "Create a wrapped",
 		Description: "Creates a new wrapped and returns its edit link. Give the user the link: they open it in a browser to see it, watch your changes live, add pictures and share it.",
+		Annotations: hints(false, false, false, false),
 	}, s.toolCreate)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_wrapped",
@@ -115,34 +128,50 @@ func (s *Server) newMCPServer() *mcp.Server {
 		Description: "Returns a wrapped as it is now, with the ids of its slides. Use it after the user changed things in the editor.",
 		Annotations: readOnly,
 	}, s.toolGet)
-	mcp.AddTool(server, &mcp.Tool{Name: "add_slides", Title: "Add slides", Description: "Adds slides, at the end or after a slide."}, s.toolAddSlides)
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "add_slides",
+		InputSchema: inputSchema[addSlidesInput](s.catalog),
+		Title:       "Add slides",
+		Description: "Adds slides, at the end or after a slide.",
+		Annotations: hints(false, false, false, false),
+	}, s.toolAddSlides)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "update_slide",
+		InputSchema: inputSchema[updateSlideInput](s.catalog),
 		Title:       "Change a slide",
 		Description: "Changes one slide. Only the fields you send change, the others stay. Sending another layout keeps the fields both layouts have.",
+		Annotations: hints(false, true, true, false),
 	}, s.toolUpdateSlide)
-	mcp.AddTool(server, &mcp.Tool{Name: "move_slides", Title: "Move slides", Description: "Moves slides, in the order given, to the start or after another slide."}, s.toolMoveSlides)
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "move_slides",
+		Title:       "Move slides",
+		Description: "Moves slides, in the order given, to the start or after another slide.",
+		Annotations: hints(false, false, true, false),
+	}, s.toolMoveSlides)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "remove_slides",
 		Title:       "Remove slides",
 		Description: "Removes slides. The user can still bring them back with undo in an open editor.",
-		Annotations: &mcp.ToolAnnotations{DestructiveHint: ptr(true)},
+		Annotations: hints(false, true, true, false),
 	}, s.toolRemoveSlides)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "update_wrapped",
+		InputSchema: inputSchema[updateWrappedInput](s.catalog),
 		Title:       "Change the look and music",
 		Description: "Changes the title, design, colors, font, transitions, seconds per slide, language or music of the whole wrapped.",
+		Annotations: hints(false, true, true, false),
 	}, s.toolUpdateWrapped)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "add_file_from_url",
 		Title:       "Add a picture or song from the web",
 		Description: "Downloads a picture (JPEG, PNG, WebP, GIF) or a song from an https address into the wrapped and returns its id, for the slides or the music. The address has to lead to the file itself.",
-		Annotations: &mcp.ToolAnnotations{OpenWorldHint: ptr(true)},
+		Annotations: hints(false, false, false, true),
 	}, s.toolAddFileFromURL)
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_upload_link",
 		Title:       "Get an upload link",
 		Description: "Returns an address that takes one picture or song for the wrapped, for 15 minutes. For AIs that can run commands, like: curl -T photo.jpg <url>. The answer of the upload has the id for the slides.",
+		Annotations: hints(false, false, false, false),
 	}, s.toolUploadLink)
 	s.addUploadFileTool(server)
 	// The file tool only makes sense for apps that can send files, see filterFileTools.
@@ -151,6 +180,16 @@ func (s *Server) newMCPServer() *mcp.Server {
 }
 
 func ptr[T any](v T) *T { return &v }
+
+// hints sets all four tool annotations explicitly.
+func hints(readOnly, destructive, idempotent, openWorld bool) *mcp.ToolAnnotations {
+	return &mcp.ToolAnnotations{
+		ReadOnlyHint:    readOnly,
+		DestructiveHint: ptr(destructive),
+		IdempotentHint:  idempotent,
+		OpenWorldHint:   ptr(openWorld),
+	}
+}
 
 // mcpHandler serves MCP at /mcp. Without sessions every request stands on its own, so restarts and deploys don't
 // disturb anybody.
@@ -197,7 +236,7 @@ type createInput struct {
 	Slides   []slideInput `json:"slides,omitempty" jsonschema:"the slides, in order. The first is usually a cover"`
 }
 
-func (s *Server) toolCreate(ctx context.Context, req *mcp.CallToolRequest, in createInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolCreate(ctx context.Context, req *mcp.CallToolRequest, in createInput) (*mcp.CallToolResult, *createOutput, error) {
 	if !s.mcpCreates.allow(mcpClientAddr(ctx)) {
 		return toolError(ctx, userError{errors.New("a lot of wrappeds were created from here, please try again later")}), nil, nil
 	}
@@ -229,11 +268,11 @@ func (s *Server) toolCreate(ctx context.Context, req *mcp.CallToolRequest, in cr
 		return toolError(ctx, err), nil, nil
 	}
 	slog.InfoContext(ctx, "project created by an AI", slog.String("project_id", id))
-	return toolResult(map[string]any{
-		"edit_link": s.editLink(id, token),
-		"slides":    slideSummary(d),
-		"next":      "Give the user the edit link now. They see your changes live there, and share the wrapped from there when it is done.",
-	}), nil, nil
+	return nil, &createOutput{
+		EditLink: s.editLink(id, token),
+		Slides:   slideSummary(d),
+		Next:     "Give the user the edit link now. They see your changes live there, and share the wrapped from there when it is done.",
+	}, nil
 }
 
 func (c *checker) newSlides(d draft, inputs []slideInput) ([]map[string]any, error) {
@@ -253,16 +292,15 @@ func (c *checker) newSlides(d draft, inputs []slideInput) ([]map[string]any, err
 }
 
 // slideSummary lists the slides with their ids, so the AI can refer to them.
-func slideSummary(d draft) []map[string]any {
+func slideSummary(d draft) []slideRef {
 	slides := d.slides()
-	out := make([]map[string]any, len(slides))
+	out := make([]slideRef, len(slides))
 	for i, s := range slides {
 		data, _ := s["data"].(map[string]any)
-		title, _ := data["title"].(string)
-		out[i] = map[string]any{"id": s["id"], "layout": s["layout"], "title": title}
-		if hidden, _ := s["hidden"].(bool); hidden {
-			out[i]["hidden"] = true
-		}
+		out[i].ID, _ = s["id"].(string)
+		out[i].Layout, _ = s["layout"].(string)
+		out[i].Title, _ = data["title"].(string)
+		out[i].Hidden, _ = s["hidden"].(bool)
 	}
 	return out
 }
@@ -271,7 +309,7 @@ type linkInput struct {
 	EditLink string `json:"edit_link" jsonschema:"the edit link of the wrapped, with the part after the #"`
 }
 
-func (s *Server) toolGet(ctx context.Context, _ *mcp.CallToolRequest, in linkInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolGet(ctx context.Context, _ *mcp.CallToolRequest, in linkInput) (*mcp.CallToolResult, *getOutput, error) {
 	project, err := s.projectOf(ctx, in.EditLink)
 	if err != nil {
 		return toolError(ctx, userErrorIf(err)), nil, nil
@@ -282,12 +320,12 @@ func (s *Server) toolGet(ctx context.Context, _ *mcp.CallToolRequest, in linkInp
 	}
 	var wrapped any
 	_ = json.Unmarshal(row.Draft, &wrapped)
-	result := map[string]any{"version": row.Version, "wrapped": wrapped, "changed_at": row.UpdatedAt.Time.Format(time.RFC3339)}
+	out := &getOutput{Version: row.Version, Wrapped: wrapped, ChangedAt: row.UpdatedAt.Time.Format(time.RFC3339)}
 	if row.PublishedAt.Valid {
-		result["share_link"] = s.Config.Backend.PublicURL + "/s/" + project
-		result["published_at"] = row.PublishedAt.Time.Format(time.RFC3339)
+		out.ShareLink = s.Config.Backend.PublicURL + "/s/" + project
+		out.PublishedAt = row.PublishedAt.Time.Format(time.RFC3339)
 	}
-	return toolResult(result), nil, nil
+	return nil, out, nil
 }
 
 // userErrorIf marks the errors of projectOf that are about the link.
@@ -304,7 +342,7 @@ type addSlidesInput struct {
 	After    string       `json:"after,omitempty" jsonschema:"the id of the slide they come after. Empty adds them at the end, start before the first"`
 }
 
-func (s *Server) toolAddSlides(ctx context.Context, _ *mcp.CallToolRequest, in addSlidesInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolAddSlides(ctx context.Context, _ *mcp.CallToolRequest, in addSlidesInput) (*mcp.CallToolResult, *changeOutput, error) {
 	return s.change(ctx, in.EditLink, func(d draft, c *checker) error {
 		old := d.slides()
 		all, err := c.newSlides(d, in.Slides)
@@ -332,7 +370,7 @@ type updateSlideInput struct {
 	slideInput
 }
 
-func (s *Server) toolUpdateSlide(ctx context.Context, _ *mcp.CallToolRequest, in updateSlideInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolUpdateSlide(ctx context.Context, _ *mcp.CallToolRequest, in updateSlideInput) (*mcp.CallToolResult, *changeOutput, error) {
 	return s.change(ctx, in.EditLink, func(d draft, c *checker) error {
 		i, err := d.slideIndex(in.SlideID)
 		if err != nil {
@@ -355,7 +393,7 @@ type moveSlidesInput struct {
 	After    string   `json:"after,omitempty" jsonschema:"the id of the slide they come after, or start for the beginning"`
 }
 
-func (s *Server) toolMoveSlides(ctx context.Context, _ *mcp.CallToolRequest, in moveSlidesInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolMoveSlides(ctx context.Context, _ *mcp.CallToolRequest, in moveSlidesInput) (*mcp.CallToolResult, *changeOutput, error) {
 	return s.change(ctx, in.EditLink, func(d draft, _ *checker) error {
 		if in.After == "" {
 			return errors.New("after has to be the id of a slide, or start")
@@ -391,7 +429,7 @@ type removeSlidesInput struct {
 	SlideIDs []string `json:"slide_ids" jsonschema:"the slides to remove"`
 }
 
-func (s *Server) toolRemoveSlides(ctx context.Context, _ *mcp.CallToolRequest, in removeSlidesInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolRemoveSlides(ctx context.Context, _ *mcp.CallToolRequest, in removeSlidesInput) (*mcp.CallToolResult, *changeOutput, error) {
 	return s.change(ctx, in.EditLink, func(d draft, _ *checker) error {
 		for _, id := range in.SlideIDs {
 			if _, err := d.slideIndex(id); err != nil {
@@ -408,19 +446,19 @@ type updateWrappedInput struct {
 	projectSettings
 }
 
-func (s *Server) toolUpdateWrapped(ctx context.Context, _ *mcp.CallToolRequest, in updateWrappedInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolUpdateWrapped(ctx context.Context, _ *mcp.CallToolRequest, in updateWrappedInput) (*mcp.CallToolResult, *changeOutput, error) {
 	return s.change(ctx, in.EditLink, func(d draft, c *checker) error {
 		return c.settings(d, in.projectSettings)
 	})
 }
 
 // change applies a change to the project of an edit link and answers with its slides.
-func (s *Server) change(ctx context.Context, link string, change func(d draft, c *checker) error) (*mcp.CallToolResult, any, error) {
+func (s *Server) change(ctx context.Context, link string, change func(d draft, c *checker) error) (*mcp.CallToolResult, *changeOutput, error) {
 	project, err := s.projectOf(ctx, link)
 	if err != nil {
 		return toolError(ctx, userErrorIf(err)), nil, nil
 	}
-	var slides []map[string]any
+	var slides []slideRef
 	version, err := s.changeProject(ctx, project, func(d draft, c *checker) error {
 		if err := change(d, c); err != nil {
 			return userError{err}
@@ -431,7 +469,7 @@ func (s *Server) change(ctx context.Context, link string, change func(d draft, c
 	if err != nil {
 		return toolError(ctx, err), nil, nil
 	}
-	return toolResult(map[string]any{"version": version, "slides": slides}), nil, nil
+	return nil, &changeOutput{Version: version, Slides: slides}, nil
 }
 
 type fileURLInput struct {
@@ -439,7 +477,7 @@ type fileURLInput struct {
 	URL      string `json:"url" jsonschema:"an https address of a picture or song file"`
 }
 
-func (s *Server) toolAddFileFromURL(ctx context.Context, req *mcp.CallToolRequest, in fileURLInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolAddFileFromURL(ctx context.Context, req *mcp.CallToolRequest, in fileURLInput) (*mcp.CallToolResult, *fileOutput, error) {
 	project, err := s.projectOf(ctx, in.EditLink)
 	if err != nil {
 		return toolError(ctx, userErrorIf(err)), nil, nil
@@ -451,28 +489,28 @@ func (s *Server) toolAddFileFromURL(ctx context.Context, req *mcp.CallToolReques
 	if err != nil {
 		return toolError(ctx, err), nil, nil
 	}
-	return toolResult(fileAnswer(id)), nil, nil
+	return nil, fileAnswer(id), nil
 }
 
-func fileAnswer(id string) map[string]any {
+func fileAnswer(id string) *fileOutput {
 	if strings.HasPrefix(id, "song-") {
-		return map[string]any{"id": id, "kind": "song", "use": "Use it with update_wrapped: music {source: song, song: <id>}."}
+		return &fileOutput{ID: id, Kind: "song", Use: "Use it with update_wrapped: music {source: song, song: <id>}."}
 	}
-	return map[string]any{"id": id, "kind": "picture", "use": "Use the id in the picture fields of slides."}
+	return &fileOutput{ID: id, Kind: "picture", Use: "Use the id in the picture fields of slides."}
 }
 
-func (s *Server) toolUploadLink(ctx context.Context, _ *mcp.CallToolRequest, in linkInput) (*mcp.CallToolResult, any, error) {
+func (s *Server) toolUploadLink(ctx context.Context, _ *mcp.CallToolRequest, in linkInput) (*mcp.CallToolResult, *uploadLinkOutput, error) {
 	project, err := s.projectOf(ctx, in.EditLink)
 	if err != nil {
 		return toolError(ctx, userErrorIf(err)), nil, nil
 	}
 	code, expires := s.uploadLinks.create(project, 0, time.Now())
 	link := s.Config.Backend.PublicURL + "/api/uploads/" + code
-	return toolResult(map[string]any{
-		"upload_url": link,
-		"expires_at": expires.Format(time.RFC3339),
-		"how":        fmt.Sprintf("curl -T <file> %s  (one file, PUT or POST with the bytes as body). The answer has the id of the file.", link),
-	}), nil, nil
+	return nil, &uploadLinkOutput{
+		UploadURL: link,
+		ExpiresAt: expires.Format(time.RFC3339),
+		How:       fmt.Sprintf("curl -T <file> %s  (one file, PUT or POST with the bytes as body). The answer has the id of the file.", link),
+	}, nil
 }
 
 type clientAddrKey struct{}
